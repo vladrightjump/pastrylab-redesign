@@ -30,7 +30,7 @@ header nav{display:flex;gap:26px}header a{text-decoration:none}
 .cut{height:230vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--marble);--c:66%;--s:4%}
 .inside,.half,.hero{position:absolute;inset:0}
-.inside img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(calc(1.14 - .14*var(--p,0)))}
+.inside img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;transform:scale(calc(1.14 - .14*var(--p,0)))}
 .note{position:absolute;inset:auto var(--gut) clamp(24px,5vh,56px);display:grid;grid-template-columns:1.5fr 1fr auto;gap:40px;align-items:end;opacity:calc(var(--p,0)*3 - 1.7)}
 .note h2{font-size:clamp(32px,3.7vw,54px)}.note .price{font-size:30px;white-space:nowrap}
 .half{clip-path:polygon(0 0,calc(var(--c) + var(--s) + .05%) 0,calc(var(--c) - var(--s) + .05%) 100%,0 100%)}
