@@ -103,7 +103,7 @@ Change them in `comanda.js` (`TYPES` and `BENTO`). The entremet shapes are in `F
 
 The form sends nothing and stores nothing. It works out an estimate and writes a message in Romanian. The visitor copies it to Instagram or reads it out on the phone. If the browser blocks copying, the text is selected instead. "Vreau glazura asta" adds the chosen glaze to the message.
 
-**Known limit:** "Vreau forma asta" adds the shape to the message, but the form then shows the price of a regular bento (450 or 750 lei), not the price of the shape (500 to 650 lei). Fix this before launch.
+"Vreau forma asta" adds the shape and its weight to the message, and the form shows the price of that shape. The size list is hidden, because each shape has one size.
 
 ## Accessibility
 

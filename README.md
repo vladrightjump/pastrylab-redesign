@@ -39,7 +39,6 @@ The order form sends nothing. It writes a message the visitor copies or reads ou
 
 ## Check before launch
 
-- In Glazura, ordering a bento entremet by shape shows the regular bento price in the form.
 - Confirm the phone number for orders with the studio.
 - Dates for the next masterclass.
 - Prices are the ones listed on pastrylab.md on 30 December 2026.
