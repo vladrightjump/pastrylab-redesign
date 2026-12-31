@@ -1,0 +1,19 @@
+export space = tokens {
+  xs: 8px,
+  s: 16px,
+  m: 24px,
+  l: 40px,
+  xl: 64px,
+  xxl: 120px
+}
+
+export gutter = tokens {
+  desktop: 64px,
+  mobile: 20px
+}
+
+export size = tokens {
+  control: 52px,
+  headerDesktop: 72px,
+  headerMobile: 64px
+}

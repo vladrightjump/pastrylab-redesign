@@ -1,0 +1,38 @@
+import "design/motion/system.elyx" as ms
+import "design/motion/runway.elyx" as rw
+import "design/motion/glaze.elyx" as gz
+import "design/motion/slice.elyx" as sl
+import "design/system.elyx" as system
+import "design/screens/homeDesktop.elyx" as desktop
+import "design/screens/homeMobile.elyx" as mobile
+
+systemSheet = frame : system.system {
+  left: 0px,
+  top: 0px,
+  name: "Design system"
+}
+
+desktopScreen = frame : desktop.homeDesktop {
+  left: 1640px,
+  top: 0px,
+  name: "Home desktop"
+}
+
+mobileScreen = frame : mobile.homeMobile {
+  left: 3280px,
+  top: 0px,
+  name: "Home mobile"
+}
+
+motionSheet = frame : ms.motionSystem {left: 4000px, top: 0px, name: "Motion system"}
+runwayOpenF = frame : rw.runwayOpen {left: 4000px, top: 1160px, name: "2 runwayOpen"}
+runwayBowF = frame : rw.runwayBow {left: 5520px, top: 1160px, name: "2 runwayBow"}
+runwayPetalsF = frame : rw.runwayPetals {left: 7040px, top: 1160px, name: "2 runwayPetals"}
+runwayPhoneF = frame : rw.runwayPhone {left: 8560px, top: 1160px, name: "2 runwayPhone"}
+glazeOpenF = frame : gz.glazeOpen {left: 4000px, top: 2160px, name: "3 glazeOpen"}
+glazeFloodF = frame : gz.glazeFlood {left: 5520px, top: 2160px, name: "3 glazeFlood"}
+glazeEntremetF = frame : gz.glazeEntremet {left: 7040px, top: 2160px, name: "3 glazeEntremet"}
+glazePhoneF = frame : gz.glazePhone {left: 8560px, top: 2160px, name: "3 glazePhone"}
+sliceOpenF = frame : sl.sliceOpen {left: 4000px, top: 3160px, name: "4 sliceOpen"}
+sliceFlavourF = frame : sl.sliceFlavour {left: 5520px, top: 3160px, name: "4 sliceFlavour"}
+slicePhoneF = frame : sl.slicePhone {left: 7040px, top: 3160px, name: "4 slicePhone"}

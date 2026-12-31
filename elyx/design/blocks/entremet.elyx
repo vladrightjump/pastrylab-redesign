@@ -1,0 +1,218 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "images/entremet-mango.jpg" as entremet_mango
+import "images/entremet-black.jpg" as entremet_black
+
+export entremet = frame {
+  width: 1440px,
+  fill: colors.neutral.paper,
+  padding: [160px, 0px, 112px, 0px],
+  layout: {stack: {direction: .column, item-gap: 8px}},
+  children: [eHead, rowMango, rowBlack],
+
+  eHead = frame {
+    width: 100%,
+    height: 210px,
+    children: eTitle,
+
+    eTitle = text {
+      contents: "Un entremet se judecă după secțiune.",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink,
+      left: 64px,
+      top: 0px,
+      width: 620px
+    }
+  }
+
+  rowMango = frame {
+    width: 1440px,
+    height: 406px,
+    layout: {stack: {align-items: .center, item-gap: 64px}},
+    children: [rowMangoImg, rowMangoText],
+
+    rowMangoImg = frame {
+      width: 893px,
+      height: 406px,
+      fill: {image: {ref: entremet_mango}}
+    }
+
+    rowMangoText = frame {
+      width: 390px,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [rowMangoT, rowMangoD, rowMangoL],
+
+      rowMangoT = text {
+        contents: "Mango, cocos, fructul pasiunii",
+        font-size: typo.size.title3,
+        font-style: "Medium",
+        fill: colors.neutral.ink
+      }
+
+      rowMangoD = text {
+        contents: "Mousse aerat cu note tropicale, foarte fin. Gust viu, dar elegant, cu foarte puțin blat.",
+        font-size: typo.size.body,
+        line-height: typo.leading.body,
+        fill: colors.neutral.ink,
+        width: 340px
+      }
+
+      rowMangoL = frame : button.textLink {
+        linkLabel {
+          contents: "Alege Mango"
+        }
+      }
+    }
+  }
+
+  rowBlack = frame {
+    width: 1440px,
+    height: 406px,
+    layout: {stack: {align-items: .center, item-gap: 64px}},
+    children: [rowBlackImg, rowBlackText],
+
+    rowBlackImg = frame {
+      width: 893px,
+      height: 406px,
+      fill: {image: {ref: entremet_black}}
+    }
+
+    rowBlackText = frame {
+      width: 390px,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [rowBlackT, rowBlackD, rowBlackL],
+
+      rowBlackT = text {
+        contents: "Black Forest",
+        font-size: typo.size.title3,
+        font-style: "Medium",
+        fill: colors.neutral.ink
+      }
+
+      rowBlackD = text {
+        contents: "Vișină în ciocolată. O versiune de lux a clasicului Black Forest.",
+        font-size: typo.size.body,
+        line-height: typo.leading.body,
+        fill: colors.neutral.ink,
+        width: 340px
+      }
+
+      rowBlackL = frame : button.textLink {
+        linkLabel {
+          contents: "Alege Black Forest"
+        }
+      }
+    }
+  }
+}
+
+export entremetMobile = frame {
+  left: 1520px,
+  width: 390px,
+  fill: colors.neutral.paper,
+  padding: [88px, 0px, 64px, 0px],
+  layout: {stack: {direction: .column, item-gap: 40px}},
+  children: [emHead, mMango, mBlack],
+
+  emHead = frame {
+    width: 100%,
+    padding: [0px, 20px],
+    layout: {stack: {}},
+    children: emTitle,
+
+    emTitle = text {
+      contents: "Un entremet se judecă după secțiune.",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+  }
+
+  mMango = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [mMangoImg, mMangoText],
+
+    mMangoImg = frame {
+      width: 390px,
+      height: 177px,
+      fill: {image: {ref: entremet_mango}}
+    }
+
+    mMangoText = frame {
+      width: 390px,
+      padding: [0px, 20px],
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [mMangoT, mMangoD, mMangoL],
+
+      mMangoT = text {
+        contents: "Mango, cocos, fructul pasiunii",
+        font-size: typo.size.title3,
+        font-style: "Medium",
+        fill: colors.neutral.ink
+      }
+
+      mMangoD = text {
+        contents: "Mousse aerat cu note tropicale, foarte fin. Gust viu, dar elegant, cu foarte puțin blat.",
+        font-size: typo.size.body,
+        line-height: typo.leading.body,
+        fill: colors.neutral.ink,
+        width: 100%
+      }
+
+      mMangoL = frame : button.textLink {
+        linkLabel {
+          contents: "Alege Mango"
+        }
+      }
+    }
+  }
+
+  mBlack = frame {
+    width: 390px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [mBlackImg, mBlackText],
+
+    mBlackImg = frame {
+      width: 390px,
+      height: 177px,
+      fill: {image: {ref: entremet_black}}
+    }
+
+    mBlackText = frame {
+      width: 390px,
+      padding: [0px, 20px],
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [mBlackT, mBlackD, mBlackL],
+
+      mBlackT = text {
+        contents: "Black Forest",
+        font-size: typo.size.title3,
+        font-style: "Medium",
+        fill: colors.neutral.ink
+      }
+
+      mBlackD = text {
+        contents: "Vișină în ciocolată. O versiune de lux a clasicului Black Forest.",
+        font-size: typo.size.body,
+        line-height: typo.leading.body,
+        fill: colors.neutral.ink,
+        width: 100%
+      }
+
+      mBlackL = frame : button.textLink {
+        linkLabel {
+          contents: "Alege Black Forest"
+        }
+      }
+    }
+  }
+}

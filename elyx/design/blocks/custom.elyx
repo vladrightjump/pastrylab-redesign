@@ -1,0 +1,243 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "images/negru.jpg" as negru
+import "images/g-flori.jpg" as g_flori
+import "images/g-inima.jpg" as g_inima
+import "images/g-funda.jpg" as g_funda
+import "images/g-violete.jpg" as g_violete
+
+export statement = frame {
+  width: 1440px,
+  height: 1000px,
+  fill: {image: {ref: negru}},
+  children: stT,
+
+  stT = text {
+    contents: "Vii cu o idee.\nO modelăm\npână devine tort.",
+    font-size: typo.size.title2,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.paper,
+    left: 64px,
+    top: 460px
+  }
+}
+
+export gallery = frame {
+  top: 1100px,
+  width: 1440px,
+  height: 980px,
+  fill: colors.neutral.paper,
+  overflow: .clip,
+  children: [gT, gRail],
+
+  gT = text {
+    contents: "Torturi personalizate",
+    font-size: typo.size.title2,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    left: 64px,
+    top: 128px
+  }
+
+  gRail = frame {
+    left: 64px,
+    top: 232px,
+    layout: {stack: {item-gap: 10px}},
+    children: [gC0, gC1, gC2, gC3],
+
+    gC0 = frame {
+      width: 496px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gC0I, gC0C],
+
+      gC0I = frame {
+        width: 100%,
+        height: 620px,
+        fill: {image: {ref: g_flori}}
+      }
+
+      gC0C = text {
+        contents: "Flori și fluturi",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+
+    gC1 = frame {
+      width: 496px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gC1I, gC1C],
+
+      gC1I = frame {
+        width: 100%,
+        height: 620px,
+        fill: {image: {ref: g_inima}}
+      }
+
+      gC1C = text {
+        contents: "Inimă cu fisură aurie",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+
+    gC2 = frame {
+      width: 413px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gC2I, gC2C],
+
+      gC2I = frame {
+        width: 100%,
+        height: 620px,
+        fill: {image: {ref: g_funda}}
+      }
+
+      gC2C = text {
+        contents: "Tort înalt cu fundă roz",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+
+    gC3 = frame {
+      width: 496px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gC3I, gC3C],
+
+      gC3I = frame {
+        width: 100%,
+        height: 620px,
+        fill: {image: {ref: g_violete}}
+      }
+
+      gC3C = text {
+        contents: "Flori de cireș pe liliac",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+  }
+}
+
+export statementMobile = frame {
+  left: 1520px,
+  width: 390px,
+  height: 844px,
+  fill: {image: {ref: negru}},
+  children: smT,
+
+  smT = text {
+    contents: "Vii cu o idee.\nO modelăm\npână devine tort.",
+    font-size: typo.size.mobileTitle,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.paper,
+    left: 20px,
+    top: 300px
+  }
+}
+
+export galleryMobile = frame {
+  left: 1520px,
+  top: 1100px,
+  width: 390px,
+  height: 640px,
+  fill: colors.neutral.paper,
+  overflow: .clip,
+  children: [gmT, gmRail],
+
+  gmT = text {
+    contents: "Torturi personalizate",
+    font-size: typo.size.mobileTitle,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    left: 20px,
+    top: 80px,
+    width: 220px
+  }
+
+  gmRail = frame {
+    left: 20px,
+    top: 190px,
+    layout: {stack: {item-gap: 10px}},
+    children: [gmC0, gmC1, gmC2, gmC3],
+
+    gmC0 = frame {
+      width: 296px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gmC0I, gmC0C],
+
+      gmC0I = frame {
+        width: 100%,
+        height: 370px,
+        fill: {image: {ref: g_flori}}
+      }
+
+      gmC0C = text {
+        contents: "Flori și fluturi",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+
+    gmC1 = frame {
+      width: 296px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gmC1I, gmC1C],
+
+      gmC1I = frame {
+        width: 100%,
+        height: 370px,
+        fill: {image: {ref: g_inima}}
+      }
+
+      gmC1C = text {
+        contents: "Inimă cu fisură aurie",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+
+    gmC2 = frame {
+      width: 296px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gmC2I, gmC2C],
+
+      gmC2I = frame {
+        width: 100%,
+        height: 370px,
+        fill: {image: {ref: g_funda}}
+      }
+
+      gmC2C = text {
+        contents: "Tort înalt cu fundă roz",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+
+    gmC3 = frame {
+      width: 296px,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [gmC3I, gmC3C],
+
+      gmC3I = frame {
+        width: 100%,
+        height: 370px,
+        fill: {image: {ref: g_violete}}
+      }
+
+      gmC3C = text {
+        contents: "Flori de cireș pe liliac",
+        font-size: typo.size.body,
+        fill: colors.neutral.soft
+      }
+    }
+  }
+}

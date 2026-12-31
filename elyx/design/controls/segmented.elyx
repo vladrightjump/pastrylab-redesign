@@ -1,0 +1,65 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+
+export option = frame {
+  height: 48px,
+  padding: [0px, 24px],
+  layout: {stack: {align-items: .center}},
+  children: optionLabel,
+
+  optionLabel = text {
+    contents: "Mic",
+    font-size: typo.size.body,
+    fill: colors.neutral.paper
+  }
+}
+
+export selected = frame : option {
+  top: 64px,
+  fill: colors.neutral.paper,
+
+  optionLabel {
+    contents: "Mare",
+    font-style: "Medium",
+    fill[0].color: colors.brand.wine
+  }
+}
+
+export sizes = frame {
+  top: 128px,
+  layout: {stack: {}},
+  border: {color: colors.line.onWine, width: 1px},
+  children: [small, large],
+
+  small = frame : option {}
+
+  large = frame : selected {}
+}
+
+export types = frame {
+  top: 192px,
+  layout: {stack: {}},
+  border: {color: colors.line.onWine, width: 1px},
+  children: [classic, entremet, bento],
+
+  classic = frame : selected {
+    optionLabel {
+      contents: "Clasic"
+    }
+  }
+
+  entremet = frame : option {
+    optionLabel {
+      contents: "Entremet"
+    }
+  }
+
+  bento = frame : option {
+    optionLabel {
+      contents: "Bento"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+import "design/blocks/hero.elyx" as hero
+import "design/blocks/cut.elyx" as cut
+
+file {
+  draw-connections: .true
+}
+
+first = frame : hero.hero {
+  left: 0px,
+  top: 0px,
+  doc: "Start of the page.",
+  connections: {target: middle, label: "Scroll"}
+}
+
+middle = frame : cut.cutting {
+  left: 1640px,
+  top: 0px,
+  connections: {target: last, label: "Scroll"}
+}
+
+last = frame : cut.opened {
+  left: 3280px,
+  top: 0px,
+  doc: "The knife has passed. The cut entremet fills the screen."
+}
+
+firstMobile = frame : hero.heroMobile {
+  left: 0px,
+  top: 1100px,
+  connections: {target: middleMobile, label: "Scroll"}
+}
+
+middleMobile = frame : cut.cuttingMobile {
+  left: 590px,
+  top: 1100px,
+  connections: {target: lastMobile, label: "Scroll"}
+}
+
+lastMobile = frame : cut.openedMobile {
+  left: 1180px,
+  top: 1100px
+}

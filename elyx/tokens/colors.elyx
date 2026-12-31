@@ -1,0 +1,16 @@
+export brand = tokens {
+  wine: rgb(35.6863%, 12.1569%, 14.1176%),
+  wineDeep: rgb(25.098%, 7.451%, 9.0196%),
+  velvet: rgb(76.8627%, 13.7255%, 18.4314%)
+}
+
+export neutral = tokens {
+  paper: .white,
+  marble: rgb(91.3726%, 90.1961%, 90.9804%),
+  ink: rgb(8.2353%, 8.2353%, 8.2353%),
+  soft: rgb(41.5686%, 39.6078%, 40.7843%)
+}
+
+export line = tokens {
+  onWine: rgb(100%, 100%, 100%, 50.1961%)
+}

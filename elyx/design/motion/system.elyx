@@ -1,0 +1,57 @@
+use "fonts/Unbounded800.ttf"
+use "fonts/TenorSans-Regular.ttf"
+use "fonts/Gabarito800.ttf"
+use "fonts/Onest.ttf"
+import "tokens/worlds.elyx" as w
+export motionSystem = frame {left: 0px, doc: "Shared motion rules and the colour world of each design.", width: 1440px, height: 1040px, overflow: .clip, fill: w.ink.white, children: [h, wn0, wt0, c0x0, c0x1, c0x2, c0x3, c0x4, c0x5, c0x6, c0x7, c0x8, c0x9, c0x10, c0x11, wn1, wt1, c1x0, c1x1, c1x2, c1x3, c1x4, c1x5, c1x6, c1x7, wn2, wt2, c2x0, c2x1, c2x2, c2x3, c2x4, c2x5, mh, ma0, mb0, ma1, mb1, ma2, mb2, ma3, mb3, ma4, mb4, ma5, mb5, ma6, mb6, ma7, mb7],
+h = text {left: 64px, top: 56px, width: 900px, contents: "Un sistem în mișcare, trei lumi", font-family: "Gabarito 800", font-size: 62, line-height: 1, letter-spacing: -4%, fill: w.ink.black}
+wn0 = text {left: 64px, top: 170px, width: 200px, contents: "2. Defileu", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+wt0 = text {left: 64px, top: 204px, width: 640px, contents: "Torturi care își fac intrarea", font-family: "Unbounded 800", font-size: 34, line-height: 1.1, letter-spacing: -3.5%, fill: w.ink.black}
+c0x0 = frame {left: 740px, top: 170px, width: 52px, height: 120px, fill: w.runway.rose}
+c0x1 = frame {left: 792px, top: 170px, width: 52px, height: 120px, fill: w.runway.wine}
+c0x2 = frame {left: 844px, top: 170px, width: 52px, height: 120px, fill: w.runway.tomato}
+c0x3 = frame {left: 896px, top: 170px, width: 52px, height: 120px, fill: w.runway.plum}
+c0x4 = frame {left: 948px, top: 170px, width: 52px, height: 120px, fill: w.runway.sky}
+c0x5 = frame {left: 1000px, top: 170px, width: 52px, height: 120px, fill: w.runway.navy}
+c0x6 = frame {left: 1052px, top: 170px, width: 52px, height: 120px, fill: w.runway.forest}
+c0x7 = frame {left: 1104px, top: 170px, width: 52px, height: 120px, fill: w.runway.mint}
+c0x8 = frame {left: 1156px, top: 170px, width: 52px, height: 120px, fill: w.runway.honey}
+c0x9 = frame {left: 1208px, top: 170px, width: 52px, height: 120px, fill: w.runway.cocoa}
+c0x10 = frame {left: 1260px, top: 170px, width: 52px, height: 120px, fill: w.runway.lilac}
+c0x11 = frame {left: 1312px, top: 170px, width: 52px, height: 120px, fill: w.runway.berry}
+wn1 = text {left: 64px, top: 360px, width: 200px, contents: "3. Glazura", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+wt1 = text {left: 64px, top: 394px, width: 640px, contents: "Toarnă glazura", font-family: "Tenor Sans", font-size: 50, line-height: 1.1, letter-spacing: -3.5%, fill: w.ink.black}
+c1x0 = frame {left: 740px, top: 360px, width: 52px, height: 120px, fill: w.glaze.mango}
+c1x1 = frame {left: 792px, top: 360px, width: 52px, height: 120px, fill: w.glaze.ink}
+c1x2 = frame {left: 844px, top: 360px, width: 52px, height: 120px, fill: w.glaze.cobalt}
+c1x3 = frame {left: 896px, top: 360px, width: 52px, height: 120px, fill: w.glaze.chocolate}
+c1x4 = frame {left: 948px, top: 360px, width: 52px, height: 120px, fill: w.glaze.cherry}
+c1x5 = frame {left: 1000px, top: 360px, width: 52px, height: 120px, fill: w.glaze.pistachio}
+c1x6 = frame {left: 1052px, top: 360px, width: 52px, height: 120px, fill: w.glaze.blueberry}
+c1x7 = frame {left: 1104px, top: 360px, width: 52px, height: 120px, fill: w.glaze.caramel}
+wn2 = text {left: 64px, top: 550px, width: 200px, contents: "4. Felia", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+wt2 = text {left: 64px, top: 584px, width: 640px, contents: "Taie prima felie", font-family: "Gabarito 800", font-size: 50, line-height: 1.1, letter-spacing: -3.5%, fill: w.ink.black}
+c2x0 = frame {left: 740px, top: 550px, width: 52px, height: 120px, fill: w.cake.mint}
+c2x1 = frame {left: 792px, top: 550px, width: 52px, height: 120px, fill: w.cake.peach}
+c2x2 = frame {left: 844px, top: 550px, width: 52px, height: 120px, fill: w.cake.sky}
+c2x3 = frame {left: 896px, top: 550px, width: 52px, height: 120px, fill: w.cake.butter}
+c2x4 = frame {left: 948px, top: 550px, width: 52px, height: 120px, fill: w.cake.green}
+c2x5 = frame {left: 1000px, top: 550px, width: 52px, height: 120px, fill: w.cake.raspberry}
+mh = text {left: 64px, top: 760px, width: 600px, contents: "Mișcare", font-family: "Gabarito 800", font-size: 40, line-height: 1, letter-spacing: -3%, fill: w.ink.black}
+ma0 = text {left: 64px, top: 830px, width: 300px, contents: "Apăsare", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb0 = text {left: 64px, top: 858px, width: 310px, contents: "160 ms, scale 0.97", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma1 = text {left: 396px, top: 830px, width: 300px, contents: "Reflector", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb1 = text {left: 396px, top: 858px, width: 310px, contents: "760 ms, cerc din punctul atins", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma2 = text {left: 728px, top: 830px, width: 300px, contents: "Topire", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb2 = text {left: 728px, top: 858px, width: 310px, contents: "1.150 ms, picături de lungimi diferite", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma3 = text {left: 1060px, top: 830px, width: 300px, contents: "Preț", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb3 = text {left: 1060px, top: 858px, width: 310px, contents: "420 ms, cifrele urcă la noua sumă", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma4 = text {left: 64px, top: 926px, width: 300px, contents: "Cameră 3D", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb4 = text {left: 64px, top: 954px, width: 310px, contents: "arc 38 / 12, fără oprire bruscă", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma5 = text {left: 396px, top: 926px, width: 300px, contents: "Jeleu", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb5 = text {left: 396px, top: 954px, width: 310px, contents: "arc 150 / 7,5, 96 de puncte", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma6 = text {left: 728px, top: 926px, width: 300px, contents: "Aruncat", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb6 = text {left: 728px, top: 954px, width: 310px, contents: "gravitație, viteza mâinii la eliberare", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+ma7 = text {left: 1060px, top: 926px, width: 300px, contents: "Mișcare redusă", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.ink.black}
+mb7 = text {left: 1060px, top: 954px, width: 310px, contents: "salt direct la final", font-family: "Onest", font-size: 16, line-height: 1.4, letter-spacing: 0%, fill: w.ink.soft}
+}

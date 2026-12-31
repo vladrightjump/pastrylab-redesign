@@ -1,0 +1,248 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "design/controls/segmented.elyx" as segmented
+import "design/controls/field.elyx" as field
+import "images/logo-alb.png" as logo_alb
+
+export order = frame {
+  width: 1440px,
+  height: 800px,
+  fill: colors.brand.wine,
+  children: [oForm, oTicket],
+
+  oForm = frame {
+    left: 64px,
+    top: 130px,
+    width: 460px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [oT, oTypes, oF, oK, oD],
+
+    oT = text {
+      contents: "Compune comanda",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.paper
+    }
+
+    oTypes = frame : segmented.types {}
+
+    oF = frame : field.field {
+      width: 100%
+    }
+
+    oK = frame : field.slider {
+      width: 100%
+    }
+
+    oD = frame : field.field {
+      width: 100%,
+
+      fieldLabel {
+        contents: "Data evenimentului"
+      }
+
+      box {
+        value {
+          contents: "zz.ll.aaaa"
+        }
+      }
+    }
+  }
+
+  oTicket = frame {
+    left: 720px,
+    top: 0px,
+    width: 720px,
+    height: 800px,
+    fill: colors.brand.wineDeep,
+    padding: [0px, 64px],
+    layout: {
+      stack: {direction: .column, justify-content: .center, item-gap: 18px}
+    },
+    children: [tS, tN, tM, tA, tB],
+
+    tS = text {
+      contents: "1.500 lei",
+      font-size: typo.size.price,
+      font-style: "Light",
+      letter-spacing: typo.tracking.price,
+      fill: colors.neutral.paper
+    }
+
+    tN = text {
+      contents: "Estimare după prețul pe kilogram. Decorul și suma finală se confirmă la telefon.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.marble,
+      width: 100%
+    }
+
+    tM = text {
+      contents: "Bună! Aș dori un tort clasic cu aroma Vișină și stracciatella, de 2 kg.",
+      font-size: typo.size.title3,
+      line-height: 1.45,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    tA = frame : button.light {
+      label {
+        contents: "Copiază mesajul"
+      }
+    }
+
+    tB = frame : button.outline {}
+  }
+}
+
+export footer = frame {
+  top: 900px,
+  width: 1440px,
+  height: 200px,
+  fill: colors.brand.wineDeep,
+  padding: [56px, 64px],
+  layout: {stack: {justify-content: .space-between}},
+  children: [fLogo, fAd, fSoc],
+
+  fLogo = asset {
+    width: 220px,
+    height: 36px,
+    contents: logo_alb
+  }
+
+  fAd = text {
+    contents: "str. Grigore Vieru 16, Chișinău\n0 (68) 003 309\n0 (69) 204 040",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.paper
+  }
+
+  fSoc = text {
+    contents: "Instagram    Facebook    TikTok    YouTube",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.paper
+  }
+}
+
+export orderMobile = frame {
+  left: 1520px,
+  width: 390px,
+  fill: colors.brand.wine,
+  layout: {stack: {direction: .column}},
+  children: [omForm, omTicket],
+
+  omForm = frame {
+    width: 390px,
+    padding: [72px, 20px, 40px, 20px],
+    layout: {stack: {direction: .column, item-gap: 22px}},
+    children: [qT, qTypes, qF, qK, qD],
+
+    qT = text {
+      contents: "Compune comanda",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.paper
+    }
+
+    qTypes = frame : segmented.types {}
+
+    qF = frame : field.field {
+      width: 100%
+    }
+
+    qK = frame : field.slider {
+      width: 100%
+    }
+
+    qD = frame : field.field {
+      width: 100%,
+
+      fieldLabel {
+        contents: "Data evenimentului"
+      }
+
+      box {
+        value {
+          contents: "zz.ll.aaaa"
+        }
+      }
+    }
+  }
+
+  omTicket = frame {
+    width: 390px,
+    fill: colors.brand.wineDeep,
+    padding: [56px, 20px],
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [uS, uN, uM, uA, uB],
+
+    uS = text {
+      contents: "1.500 lei",
+      font-size: typo.size.mobilePrice,
+      font-style: "Light",
+      letter-spacing: typo.tracking.price,
+      fill: colors.neutral.paper
+    }
+
+    uN = text {
+      contents: "Estimare după prețul pe kilogram. Decorul și suma finală se confirmă la telefon.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.marble,
+      width: 100%
+    }
+
+    uM = text {
+      contents: "Bună! Aș dori un tort clasic cu aroma Vișină și stracciatella, de 2 kg.",
+      font-size: typo.size.title3,
+      line-height: 1.45,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    uA = frame : button.light {
+      label {
+        contents: "Copiază mesajul"
+      }
+    }
+
+    uB = frame : button.outline {}
+  }
+}
+
+export footerMobile = frame {
+  left: 1520px,
+  top: 1400px,
+  width: 390px,
+  fill: colors.brand.wineDeep,
+  padding: [48px, 20px],
+  layout: {stack: {direction: .column, item-gap: 28px}},
+  children: [vLogo, vAd, vSoc],
+
+  vLogo = asset {
+    width: 220px,
+    height: 36px,
+    contents: logo_alb
+  }
+
+  vAd = text {
+    contents: "str. Grigore Vieru 16, Chișinău\n0 (68) 003 309\n0 (69) 204 040",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.paper
+  }
+
+  vSoc = text {
+    contents: "Instagram   Facebook   TikTok   YouTube",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.paper
+  }
+}

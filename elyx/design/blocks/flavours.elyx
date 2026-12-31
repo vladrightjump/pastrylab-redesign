@@ -1,0 +1,415 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "design/controls/flavourRow.elyx" as flavourRow
+import "images/strat-visina.jpg" as strat_visina
+import "images/strat-vanilie.jpg" as strat_vanilie
+import "images/strat-redvelvet.jpg" as strat_redvelvet
+
+export flavours = frame {
+  width: 1440px,
+  height: 900px,
+  fill: colors.neutral.marble,
+  children: [flavoursPick, flavoursCut],
+
+  flavoursCut = frame {
+    left: 576px,
+    top: 0px,
+    width: 864px,
+    height: 900px,
+    fill: {image: {ref: strat_visina}}
+  }
+
+  flavoursPick = frame {
+    left: 64px,
+    top: 110px,
+    width: 448px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [flavoursT, flavoursP, flavoursList, flavoursCta],
+
+    flavoursT = text {
+      contents: "Torturi clasice",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink
+    }
+
+    flavoursP = text {
+      contents: "Zece arome, 750 lei/kg. Alege una ca să o vezi tăiată.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink
+    }
+
+    flavoursList = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      children: [
+        flavoursR0,
+        flavoursR1,
+        flavoursR2,
+        flavoursR3,
+        flavoursR4,
+        flavoursR5,
+        flavoursR6,
+        flavoursR7,
+        flavoursR8,
+        flavoursR9
+      ],
+
+      flavoursR0 = frame : flavourRow.rowSelected {
+        width: 100%,
+
+        rowLabel {
+          contents: "Vișină și stracciatella"
+        }
+      }
+
+      flavoursR1 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Red Velvet"
+        }
+      }
+
+      flavoursR2 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Snickers"
+        }
+      }
+
+      flavoursR3 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Pădurea Neagră cu vișine"
+        }
+      }
+
+      flavoursR4 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Meile cu piersici"
+        }
+      }
+
+      flavoursR5 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Meile cu caramelă sărată"
+        }
+      }
+
+      flavoursR6 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Tropic Bounty"
+        }
+      }
+
+      flavoursR7 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Vanilie cu fructe de pădure"
+        }
+      }
+
+      flavoursR8 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Medovik caramelizat"
+        }
+      }
+
+      flavoursR9 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Ciocolată cu lapte"
+        }
+      }
+    }
+
+    flavoursCta = frame : button.primary {}
+  }
+}
+
+export flavoursVanilla = frame {
+  top: 1000px,
+  width: 1440px,
+  height: 900px,
+  fill: colors.neutral.marble,
+  children: [flavoursVanillaPick, flavoursVanillaCut],
+
+  flavoursVanillaCut = frame {
+    left: 576px,
+    top: 0px,
+    width: 864px,
+    height: 900px,
+    fill: {image: {ref: strat_vanilie}}
+  }
+
+  flavoursVanillaPick = frame {
+    left: 64px,
+    top: 110px,
+    width: 448px,
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [
+      flavoursVanillaT,
+      flavoursVanillaP,
+      flavoursVanillaList,
+      flavoursVanillaCta
+    ],
+
+    flavoursVanillaT = text {
+      contents: "Torturi clasice",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink
+    }
+
+    flavoursVanillaP = text {
+      contents: "Zece arome, 750 lei/kg. Alege una ca să o vezi tăiată.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink
+    }
+
+    flavoursVanillaList = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      children: [
+        flavoursVanillaR0,
+        flavoursVanillaR1,
+        flavoursVanillaR2,
+        flavoursVanillaR3,
+        flavoursVanillaR4,
+        flavoursVanillaR5,
+        flavoursVanillaR6,
+        flavoursVanillaR7,
+        flavoursVanillaR8,
+        flavoursVanillaR9
+      ],
+
+      flavoursVanillaR0 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Vișină și stracciatella"
+        }
+      }
+
+      flavoursVanillaR1 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Red Velvet"
+        }
+      }
+
+      flavoursVanillaR2 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Snickers"
+        }
+      }
+
+      flavoursVanillaR3 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Pădurea Neagră cu vișine"
+        }
+      }
+
+      flavoursVanillaR4 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Meile cu piersici"
+        }
+      }
+
+      flavoursVanillaR5 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Meile cu caramelă sărată"
+        }
+      }
+
+      flavoursVanillaR6 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Tropic Bounty"
+        }
+      }
+
+      flavoursVanillaR7 = frame : flavourRow.rowSelected {
+        width: 100%,
+
+        rowLabel {
+          contents: "Vanilie cu fructe de pădure"
+        }
+      }
+
+      flavoursVanillaR8 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Medovik caramelizat"
+        }
+      }
+
+      flavoursVanillaR9 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Ciocolată cu lapte"
+        }
+      }
+    }
+
+    flavoursVanillaCta = frame : button.primary {}
+  }
+}
+
+export flavoursMobile = frame {
+  left: 1520px,
+  width: 390px,
+  fill: colors.neutral.marble,
+  layout: {stack: {direction: .column}},
+  children: [fmCut, fmPick],
+
+  fmCut = frame {
+    width: 390px,
+    height: 354px,
+    fill: {image: {ref: strat_redvelvet}}
+  }
+
+  fmPick = frame {
+    width: 390px,
+    padding: [36px, 20px, 56px, 20px],
+    layout: {stack: {direction: .column, item-gap: 14px}},
+    children: [fmT, fmP, fmList, fmCta],
+
+    fmT = text {
+      contents: "Torturi clasice",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink
+    }
+
+    fmP = text {
+      contents: "Zece arome, 750 lei/kg. Alege una ca să o vezi tăiată.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+
+    fmList = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      children: [fmR0, fmR1, fmR2, fmR3, fmR4, fmR5, fmR6, fmR7, fmR8, fmR9],
+
+      fmR0 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Vișină și stracciatella"
+        }
+      }
+
+      fmR1 = frame : flavourRow.rowSelected {
+        width: 100%,
+
+        rowLabel {
+          contents: "Red Velvet"
+        }
+      }
+
+      fmR2 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Snickers"
+        }
+      }
+
+      fmR3 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Pădurea Neagră cu vișine"
+        }
+      }
+
+      fmR4 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Meile cu piersici"
+        }
+      }
+
+      fmR5 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Meile cu caramelă sărată"
+        }
+      }
+
+      fmR6 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Tropic Bounty"
+        }
+      }
+
+      fmR7 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Vanilie cu fructe de pădure"
+        }
+      }
+
+      fmR8 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Medovik caramelizat"
+        }
+      }
+
+      fmR9 = frame : flavourRow.row {
+        width: 100%,
+
+        rowLabel {
+          contents: "Ciocolată cu lapte"
+        }
+      }
+    }
+
+    fmCta = frame : button.primary {}
+  }
+}

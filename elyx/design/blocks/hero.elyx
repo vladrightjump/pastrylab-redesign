@@ -1,0 +1,142 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "design/blocks/header.elyx" as header
+import "images/love.jpg" as love
+import "images/taiat-red.jpg" as taiat_red
+
+export hero = frame {
+  width: 1440px,
+  height: 900px,
+  fill: colors.brand.wine,
+  overflow: .clip,
+  children: [heroPhoto, heroScrim, heroText, heroHeader],
+
+  heroPhoto = frame {
+    left: 46%,
+    top: 0px,
+    width: 54%,
+    height: 100%,
+    fill: {image: {ref: love}}
+  }
+
+  heroScrim = shape {
+    type: .rect,
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 150px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(25.098%, 7.451%, 9.0196%, 90.1961%)),
+          stop(100%, rgb(25.098%, 7.451%, 9.0196%, 0%))
+        ]
+      }
+    }
+  }
+
+  heroText = frame {
+    left: spacing.gutter.desktop,
+    bottom: 72px,
+    width: 560px,
+    layout: {stack: {direction: .column, item-gap: 22px}},
+    children: [heroTitle, heroSub, heroCta],
+
+    heroTitle = text {
+      contents: "Deserturi premium, personalizate până la cel mai mic detaliu.",
+      font-size: typo.size.title1,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    heroSub = text {
+      contents: "Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.",
+      font-size: typo.size.lead,
+      line-height: typo.leading.body,
+      fill: colors.neutral.paper,
+      width: 340px
+    }
+
+    heroCta = frame : button.light {}
+  }
+
+  heroHeader = frame : header.onPhoto {
+    left: 0px,
+    top: 0px,
+    fill[0].visible: .false
+  }
+}
+
+export heroMobile = frame {
+  left: 1520px,
+  width: 390px,
+  height: 844px,
+  fill: colors.brand.wine,
+  overflow: .clip,
+  children: [mhPhoto, mhScrim, mhText, mhHeader],
+
+  mhPhoto = frame {
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 540px,
+    fill: {image: {ref: love}}
+  }
+
+  mhScrim = shape {
+    type: .rect,
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 150px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(25.098%, 7.451%, 9.0196%, 90.1961%)),
+          stop(100%, rgb(25.098%, 7.451%, 9.0196%, 0%))
+        ]
+      }
+    }
+  }
+
+  mhText = frame {
+    left: spacing.gutter.mobile,
+    bottom: 32px,
+    width: 350px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    children: [mhTitle, mhSub, mhCta],
+
+    mhTitle = text {
+      contents: "Deserturi premium, personalizate până la cel mai mic detaliu.",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    mhSub = text {
+      contents: "Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    mhCta = frame : button.light {}
+  }
+
+  mhHeader = frame : header.onPhotoMobile {
+    left: 0px,
+    top: 0px,
+    fill[0].visible: .false
+  }
+}

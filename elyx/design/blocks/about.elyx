@@ -1,0 +1,184 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "images/irina.jpg" as irina
+
+export about = frame {
+  width: 1440px,
+  height: 680px,
+  fill: colors.neutral.paper,
+  children: [aImg, aText],
+
+  aImg = frame {
+    left: 64px,
+    bottom: 0px,
+    width: 620px,
+    height: 666px,
+    fill: {image: {ref: irina}}
+  }
+
+  aText = frame {
+    left: 756px,
+    top: 170px,
+    width: 600px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [aT, aP, aL],
+
+    aT = text {
+      contents: "Totul a început cu un tort pentru ziua fiicei.",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+
+    aP = text {
+      contents: "Irina Popovici lucrează în cofetărie de peste 10 ani. Azi creează torturi, entremet și candy bar-uri în laboratorul ei din Chișinău și îi învață și pe alții cum se fac.",
+      font-size: typo.size.lead,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink,
+      width: 460px
+    }
+
+    aL = frame : button.textLink {
+      linkLabel {
+        contents: "Lucrările ei pe Instagram"
+      }
+    }
+  }
+}
+
+export courses = frame {
+  top: 780px,
+  width: 1440px,
+  fill: colors.neutral.marble,
+  padding: [144px, 64px],
+  layout: {stack: {direction: .column, item-gap: 28px}},
+  children: [cT, cL, cC, cP],
+
+  cT = text {
+    contents: "Masterclass Event and Wedding cakes",
+    font-size: typo.size.title2,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    width: 100%
+  }
+
+  cL = text {
+    contents: "Trei zile, cinci torturi, lucrate alături de Irina.",
+    font-size: typo.size.lead,
+    line-height: typo.leading.body,
+    fill: colors.neutral.ink,
+    width: 100%
+  }
+
+  cC = text {
+    contents: "Latte Caramel  Poppy Lime  Yoghurt Blueberry  Chocolate Passion  Pink Jasmin",
+    font-size: typo.size.title1,
+    font-style: "Light",
+    line-height: 1.2,
+    fill: colors.brand.wine,
+    width: 100%
+  }
+
+  cP = text {
+    contents: "Pentru următoarea ediție, sună la 0 (69) 204 040.",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.ink,
+    width: 100%
+  }
+}
+
+export aboutMobile = frame {
+  left: 1520px,
+  width: 390px,
+  fill: colors.neutral.paper,
+  layout: {stack: {direction: .column}},
+  children: [amImg, amText],
+
+  amImg = frame {
+    width: 390px,
+    height: 418px,
+    fill: {image: {ref: irina}}
+  }
+
+  amText = frame {
+    width: 390px,
+    padding: [28px, 20px, 72px, 20px],
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    children: [amT, amP, amL],
+
+    amT = text {
+      contents: "Totul a început cu un tort pentru ziua fiicei.",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+
+    amP = text {
+      contents: "Irina Popovici lucrează în cofetărie de peste 10 ani. Azi creează torturi, entremet și candy bar-uri în laboratorul ei din Chișinău și îi învață și pe alții cum se fac.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+
+    amL = frame : button.textLink {
+      linkLabel {
+        contents: "Lucrările ei pe Instagram"
+      }
+    }
+  }
+}
+
+export coursesMobile = frame {
+  left: 1520px,
+  top: 1000px,
+  width: 390px,
+  fill: colors.neutral.marble,
+  padding: [80px, 20px],
+  layout: {stack: {direction: .column, item-gap: 24px}},
+  children: [dT, dL, dC, dP],
+
+  dT = text {
+    contents: "Masterclass Event and Wedding cakes",
+    font-size: typo.size.mobileTitle,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    width: 100%
+  }
+
+  dL = text {
+    contents: "Trei zile, cinci torturi, lucrate alături de Irina.",
+    font-size: typo.size.lead,
+    line-height: typo.leading.body,
+    fill: colors.neutral.ink,
+    width: 100%
+  }
+
+  dC = text {
+    contents: "Latte Caramel  Poppy Lime  Yoghurt Blueberry  Chocolate Passion  Pink Jasmin",
+    font-size: typo.size.mobileTitle,
+    font-style: "Light",
+    line-height: 1.2,
+    fill: colors.brand.wine,
+    width: 100%
+  }
+
+  dP = text {
+    contents: "Pentru următoarea ediție, sună la 0 (69) 204 040.",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.ink,
+    width: 100%
+  }
+}

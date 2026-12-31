@@ -1,0 +1,72 @@
+use "fonts/Gabarito800.ttf"
+use "fonts/Onest.ttf"
+use "fonts/Jost.ttf"
+import "tokens/worlds.elyx" as w
+import "images/felie.png" as felie
+import "images/felie-m.png" as felieM
+import "images/strat-visina.jpg" as s0
+import "images/strat-redvelvet.jpg" as s1
+import "images/strat-snickers.jpg" as s2
+import "images/strat-padurea.jpg" as s3
+import "images/strat-piersici.jpg" as s4
+import "images/strat-caramela.jpg" as s5
+import "images/strat-bounty.jpg" as s6
+import "images/strat-vanilie.jpg" as s7
+import "images/strat-medovik.jpg" as s8
+import "images/strat-ciocolata.jpg" as s9
+export sliceOpen = frame {left: 0px, doc: "A 3D cake you spin and cut. The cut faces are the real cross-section photos.", width: 1440px, height: 900px, overflow: .clip, fill: w.cake.mint, children: [cakeArt, brandName, links, title, cap, go, put],
+cakeArt = shape {type: .rect, left: 0.0px, top: 0.0px, width: 1440.0px, height: 900.0px, fill: {image: {ref: felie}}}
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.cake.green}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Compune", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n1 = text {contents: "Torturi", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n2 = text {contents: "Bento și entremet", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n4 = text {contents: "Prețul tău", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.cake.green}}
+title = text {left: 64px, top: 238px, width: 620px, contents: "Taie prima\nfelie", font-family: "Gabarito 800", font-size: 135, line-height: 0.86, letter-spacing: -5%, fill: w.cake.green}
+cap = text {left: 64px, top: 500px, width: 470px, contents: "Învârte tortul, alege ce are înăuntru și vezi prețul pe loc. Apoi Irina ți-l face pe bune, în Chișinău.", font-family: "Onest", font-size: 20, line-height: 1.5, letter-spacing: 0%, fill: w.cake.green}
+go = frame {left: 64px, top: 600px, height: 54px, padding: [0px, 28px], corner-radius: 18px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.cake.green, children: lb, lb = text {contents: "Compune tortul", font-family: "Onest", font-size: 17, fill: w.ink.white}}
+put = frame {left: 264px, top: 600px, height: 54px, padding: [0px, 28px], corner-radius: 18px, layout: {stack: {align-items: .center, justify-content: .center}}, border: {color: w.cake.green, width: 1px}, children: lb, lb = text {contents: "Pune felia la loc", font-family: "Onest", font-size: 17, fill: w.cake.green}}
+}
+export sliceFlavour = frame {left: 1520px, doc: "Ten flavours. Picking one changes the inside of the cake.", width: 1440px, height: 900px, overflow: .clip, fill: w.cake.peach, children: [cakeArt, brandName, links, title, m0, ml0, m1, ml1, m2, ml2, m3, ml3, m4, ml4, m5, ml5, m6, ml6, m7, ml7, m8, ml8, m9, ml9],
+cakeArt = shape {type: .rect, left: 0.0px, top: 0.0px, width: 1440.0px, height: 900.0px, fill: {image: {ref: felie}}}
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.cake.green}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Compune", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n1 = text {contents: "Torturi", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n2 = text {contents: "Bento și entremet", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n4 = text {contents: "Prețul tău", font-family: "Onest", font-size: 17, fill: w.cake.green}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.cake.green}}
+title = text {left: 64px, top: 330px, width: 600px, contents: "Ce are înăuntru", font-family: "Gabarito 800", font-size: 82, line-height: 0.92, letter-spacing: -4.5%, fill: w.cake.green}
+m0 = shape {type: .ellipse, left: 64px, top: 450px, width: 54px, height: 54px, fill: {image: {ref: s0}}}
+ml0 = text {left: 132px, top: 465px, width: 200px, contents: "Vișină și stracciatella", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m1 = shape {type: .ellipse, left: 340px, top: 450px, width: 54px, height: 54px, fill: {image: {ref: s1}}}
+ml1 = text {left: 408px, top: 465px, width: 200px, contents: "Red Velvet", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m2 = shape {type: .ellipse, left: 64px, top: 518px, width: 54px, height: 54px, fill: {image: {ref: s2}}}
+ml2 = text {left: 132px, top: 533px, width: 200px, contents: "Snickers", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m3 = shape {type: .ellipse, left: 340px, top: 518px, width: 54px, height: 54px, fill: {image: {ref: s3}}}
+ml3 = text {left: 408px, top: 533px, width: 200px, contents: "Pădurea Neagră", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m4 = shape {type: .ellipse, left: 64px, top: 586px, width: 54px, height: 54px, fill: {image: {ref: s4}}}
+ml4 = text {left: 132px, top: 601px, width: 200px, contents: "Meile cu piersici", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m5 = shape {type: .ellipse, left: 340px, top: 586px, width: 54px, height: 54px, fill: {image: {ref: s5}}}
+ml5 = text {left: 408px, top: 601px, width: 200px, contents: "Meile cu caramelă", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m6 = shape {type: .ellipse, left: 64px, top: 654px, width: 54px, height: 54px, fill: {image: {ref: s6}}}
+ml6 = text {left: 132px, top: 669px, width: 200px, contents: "Tropic Bounty", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m7 = shape {type: .ellipse, left: 340px, top: 654px, width: 54px, height: 54px, fill: {image: {ref: s7}}}
+ml7 = text {left: 408px, top: 669px, width: 200px, contents: "Vanilie cu fructe", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m8 = shape {type: .ellipse, left: 64px, top: 722px, width: 54px, height: 54px, fill: {image: {ref: s8}}}
+ml8 = text {left: 132px, top: 737px, width: 200px, contents: "Medovik", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+m9 = shape {type: .ellipse, left: 340px, top: 722px, width: 54px, height: 54px, fill: {image: {ref: s9}}}
+ml9 = text {left: 408px, top: 737px, width: 200px, contents: "Ciocolată cu lapte", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+}
+export slicePhone = frame {left: 3040px, doc: "Phone. Drag sideways to spin, scroll to go on.", width: 390px, height: 844px, overflow: .clip, fill: w.cake.mint, children: [cakeArt, brandName, menu, title, cap, go, put],
+cakeArt = shape {type: .rect, left: 0.0px, top: 0.0px, width: 390.0px, height: 844.0px, fill: {image: {ref: felieM}}}
+brandName = text {left: 20px, top: 22px, width: 220px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 18, line-height: 1.2, letter-spacing: 4%, fill: w.cake.green}
+menu = text {left: 310px, top: 22px, width: 60px, contents: "Meniu", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.cake.green}
+title = text {left: 20px, top: 88px, width: 350px, contents: "Taie prima\nfelie", font-family: "Gabarito 800", font-size: 77, line-height: 0.86, letter-spacing: -5%, fill: w.cake.green}
+cap = text {left: 20px, top: 668px, width: 350px, contents: "Învârte tortul, alege ce are înăuntru și vezi prețul pe loc. Apoi Irina ți-l face pe bune, în Chișinău.", font-family: "Onest", font-size: 17, line-height: 1.5, letter-spacing: 0%, fill: w.cake.green}
+go = frame {left: 20px, top: 768px, height: 54px, width: 170px, padding: [0px, 28px], corner-radius: 18px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.cake.green, children: lb, lb = text {contents: "Compune tortul", font-family: "Onest", font-size: 17, fill: w.ink.white}}
+put = frame {left: 200px, top: 768px, height: 54px, width: 170px, padding: [0px, 28px], corner-radius: 18px, layout: {stack: {align-items: .center, justify-content: .center}}, border: {color: w.cake.green, width: 1px}, children: lb, lb = text {contents: "Pune felia la loc", font-family: "Onest", font-size: 17, fill: w.cake.green}}
+}

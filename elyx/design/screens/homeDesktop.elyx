@@ -1,0 +1,48 @@
+import "design/blocks/hero.elyx" as hero
+import "design/blocks/cut.elyx" as cut
+import "design/blocks/entremet.elyx" as entremet
+import "design/blocks/flavours.elyx" as flavours
+import "design/blocks/bento.elyx" as bento
+import "design/blocks/custom.elyx" as custom
+import "design/blocks/about.elyx" as about
+import "design/blocks/order.elyx" as order
+
+export homeDesktop = frame {
+  width: 1440px,
+  layout: {stack: {direction: .column}},
+  children: [
+    sHero,
+    sOpened,
+    sEntremet,
+    sFlavours,
+    sBento,
+    sStatement,
+    sGallery,
+    sAbout,
+    sCourses,
+    sOrder,
+    sFooter
+  ],
+
+  sHero = frame : hero.hero {}
+
+  sOpened = frame : cut.opened {}
+
+  sEntremet = frame : entremet.entremet {}
+
+  sFlavours = frame : flavours.flavours {}
+
+  sBento = frame : bento.bento {}
+
+  sStatement = frame : custom.statement {}
+
+  sGallery = frame : custom.gallery {}
+
+  sAbout = frame : about.about {}
+
+  sCourses = frame : about.courses {}
+
+  sOrder = frame : order.order {}
+
+  sFooter = frame : order.footer {}
+}

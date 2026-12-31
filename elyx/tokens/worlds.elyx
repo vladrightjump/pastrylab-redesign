@@ -1,0 +1,6 @@
+// One colour world per design
+export runway = tokens { rose: #FFB1C3, roseFloor: #FFC5D2, wine: #7D0A18, tomato: #FF6234, tomatoFloor: #FF7A50, plum: #4D0820, sky: #8FC8EC, skyFloor: #A9D5F1, navy: #0A2745, berry: #C71F45, honey: #F3B72F, cocoa: #431B0C, forest: #0C5847, forestFloor: #176957, mint: #E2F6E4, lilac: #CBB9F3 }
+export glaze = tokens { mango: #FFA50F, chocolate: #43190F, cherry: #B0122F, pistachio: #9DBB45, blueberry: #43318F, caramel: #D97B22, cobalt: #1D3FAE, ink: #191F55 }
+export cake = tokens { mint: #B8E2C8, peach: #FFC2B0, sky: #A9D3F2, butter: #F7CF6B, green: #12352A, raspberry: #C4163C }
+export ink = tokens { white: #FFFFFF, black: #131314, soft: #5D5D66 }
+export fs = tokens { body: 17, lead: 20, label: 15 }

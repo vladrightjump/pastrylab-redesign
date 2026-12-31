@@ -1,0 +1,349 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/segmented.elyx" as segmented
+import "icons/stea.svg" as stea
+import "icons/inima.svg" as inima
+import "icons/floare.svg" as floare
+import "icons/patrat.svg" as patrat
+import "images/b-funda.jpg" as b_funda
+
+export bento = frame {
+  width: 1440px,
+  height: 900px,
+  fill: colors.brand.wine,
+  children: [bPhoto, bInfo],
+
+  bPhoto = frame {
+    left: 0px,
+    top: 0px,
+    width: 720px,
+    height: 900px,
+    fill: {image: {ref: b_funda}}
+  }
+
+  bInfo = frame {
+    left: 784px,
+    top: 104px,
+    width: 592px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [bT, bSeg, bPrice, bMeta, bH3, bForms],
+
+    bT = text {
+      contents: "Bento, un tort mic pentru câțiva oameni.",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    bSeg = frame : segmented.sizes {}
+
+    bPrice = text {
+      contents: "750 lei",
+      font-size: typo.size.price,
+      font-style: "Light",
+      letter-spacing: typo.tracking.price,
+      fill: colors.neutral.paper
+    }
+
+    bMeta = text {
+      contents: "700–800 g, pentru 4–5 persoane",
+      font-size: typo.size.lead,
+      line-height: typo.leading.body,
+      fill: colors.neutral.paper
+    }
+
+    bH3 = text {
+      contents: "Bento entremet, în patru forme",
+      font-size: typo.size.title3,
+      font-style: "Medium",
+      fill: colors.neutral.paper
+    }
+
+    bForms = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 16px}},
+      children: [bF0, bF1, bF2, bF3],
+
+      bF0 = frame {
+        width: 136px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bF0I, bF0N, bF0P],
+
+        bF0I = asset {
+          width: 52px,
+          height: 52px,
+          contents: stea,
+          fill: colors.neutral.paper
+        }
+
+        bF0N = text {
+          contents: "Stea",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bF0P = text {
+          contents: "410 g\n500 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+
+      bF1 = frame {
+        width: 136px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bF1I, bF1N, bF1P],
+
+        bF1I = asset {
+          width: 52px,
+          height: 52px,
+          contents: inima,
+          fill: colors.neutral.paper
+        }
+
+        bF1N = text {
+          contents: "Inimă",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bF1P = text {
+          contents: "410 g\n500 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+
+      bF2 = frame {
+        width: 136px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bF2I, bF2N, bF2P],
+
+        bF2I = asset {
+          width: 52px,
+          height: 52px,
+          contents: floare,
+          fill: colors.neutral.paper
+        }
+
+        bF2N = text {
+          contents: "Floare",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bF2P = text {
+          contents: "480 g\n550 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+
+      bF3 = frame {
+        width: 136px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bF3I, bF3N, bF3P],
+
+        bF3I = asset {
+          width: 52px,
+          height: 52px,
+          contents: patrat,
+          fill: colors.neutral.paper
+        }
+
+        bF3N = text {
+          contents: "Pătrat",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bF3P = text {
+          contents: "600 g\n650 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+    }
+  }
+}
+
+export bentoMobile = frame {
+  left: 1520px,
+  width: 390px,
+  fill: colors.brand.wine,
+  layout: {stack: {direction: .column}},
+  children: [bmPhoto, bmInfo],
+
+  bmPhoto = frame {
+    width: 390px,
+    height: 390px,
+    fill: {image: {ref: b_funda}}
+  }
+
+  bmInfo = frame {
+    width: 390px,
+    padding: [56px, 20px],
+    layout: {stack: {direction: .column, item-gap: 22px}},
+    children: [bmT, bmSeg, bmPrice, bmMeta, bmH3, bmForms],
+
+    bmT = text {
+      contents: "Bento, un tort mic pentru câțiva oameni.",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.paper,
+      width: 100%
+    }
+
+    bmSeg = frame : segmented.sizes {}
+
+    bmPrice = text {
+      contents: "750 lei",
+      font-size: typo.size.mobilePrice,
+      font-style: "Light",
+      letter-spacing: typo.tracking.price,
+      fill: colors.neutral.paper
+    }
+
+    bmMeta = text {
+      contents: "700–800 g, pentru 4–5 persoane",
+      font-size: typo.size.lead,
+      line-height: typo.leading.body,
+      fill: colors.neutral.paper
+    }
+
+    bmH3 = text {
+      contents: "Bento entremet, în patru forme",
+      font-size: typo.size.title3,
+      font-style: "Medium",
+      fill: colors.neutral.paper
+    }
+
+    bmForms = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 16px, wrap: .true}},
+      children: [bmF0, bmF1, bmF2, bmF3],
+
+      bmF0 = frame {
+        width: 167px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bmF0I, bmF0N, bmF0P],
+
+        bmF0I = asset {
+          width: 52px,
+          height: 52px,
+          contents: stea,
+          fill: colors.neutral.paper
+        }
+
+        bmF0N = text {
+          contents: "Stea",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bmF0P = text {
+          contents: "410 g\n500 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+
+      bmF1 = frame {
+        width: 167px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bmF1I, bmF1N, bmF1P],
+
+        bmF1I = asset {
+          width: 52px,
+          height: 52px,
+          contents: inima,
+          fill: colors.neutral.paper
+        }
+
+        bmF1N = text {
+          contents: "Inimă",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bmF1P = text {
+          contents: "410 g\n500 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+
+      bmF2 = frame {
+        width: 167px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bmF2I, bmF2N, bmF2P],
+
+        bmF2I = asset {
+          width: 52px,
+          height: 52px,
+          contents: floare,
+          fill: colors.neutral.paper
+        }
+
+        bmF2N = text {
+          contents: "Floare",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bmF2P = text {
+          contents: "480 g\n550 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+
+      bmF3 = frame {
+        width: 167px,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [bmF3I, bmF3N, bmF3P],
+
+        bmF3I = asset {
+          width: 52px,
+          height: 52px,
+          contents: patrat,
+          fill: colors.neutral.paper
+        }
+
+        bmF3N = text {
+          contents: "Pătrat",
+          font-size: typo.size.body,
+          font-style: "Medium",
+          fill: colors.neutral.paper
+        }
+
+        bmF3P = text {
+          contents: "600 g\n650 lei",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper
+        }
+      }
+    }
+  }
+}

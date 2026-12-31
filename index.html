@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastry Lab, patru designuri</title>
+<link rel="icon" href="4-felia/img/semn.png">
+<style>
+@font-face{font-family:Jost;src:url(4-felia/fonts/Jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(4-felia/fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Unb;src:url(2-defileu/fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Ten;src:url(3-glazura/fonts/tenor-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gab;src:url(4-felia/fonts/gabarito-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;overflow:hidden;font:17px/1.45 Onest,system-ui,sans-serif}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{position:relative;flex:1 1 0;min-width:0;overflow:hidden;color:var(--c);background:var(--b);text-decoration:none;transition:flex-grow .7s cubic-bezier(.32,.72,0,1)}
+img{position:absolute;inset:8vh 0 148px;margin:auto;width:min(112%,60vh);left:50%;height:auto;max-height:calc(92vh - 170px);object-fit:contain;translate:-50% 0;transition:scale .7s cubic-bezier(.32,.72,0,1)}a:first-of-type img{inset:0;left:0;margin:0;width:100%;height:calc(100% - 120px);max-height:none;object-fit:cover;translate:none}
+div{position:absolute;left:0;right:0;bottom:0;padding:28px clamp(18px,2vw,32px) 32px;background:var(--b)}
+h2{font:var(--f);letter-spacing:-.035em;margin:0;white-space:nowrap}p{margin:6px 0 0;min-height:2.9em;max-width:32ch}
+a:focus-visible{outline:0}a:focus-visible::after{content:"";position:absolute;inset:8px;border:3px solid var(--c)}
+@media(hover:hover) and (min-width:801px){a:hover,a:focus-visible{flex-grow:2.2}a:hover img{scale:1.06}}
+@media(max-width:800px){body{display:block;height:auto;overflow:visible}a{display:block;height:74svh}p{min-height:0}img{width:86%;inset:5svh 0 130px;left:50%;height:calc(69svh - 130px);max-height:none}}
+@media(prefers-reduced-motion:reduce){a,img{transition:none}}
+</style>
+</head>
+<body>
+<h1>Pastry Lab, patru designuri</h1>
+<a href="1-taietura/index.html" style="--b:#5c0a1c;--c:#fff;--f:400 clamp(30px,2.9vw,46px)/1.1 Jost"><img src="preview/tort/1.jpg" alt=""><div><h2>Tăietura</h2><p>Pagina e tăiată ca un tort și se desface la derulare.</p></div></a>
+<a href="2-defileu/index.html" style="--b:#ffb1c3;--c:#7d0a18;--f:800 clamp(24px,2.2vw,36px)/1.25 Unb"><img src="preview/tort/2.webp" alt=""><div><h2>Defileu</h2><p>Torturile vin spre tine ca pe podium.</p></div></a>
+<a href="3-glazura/index.html" style="--b:#1d3fae;--c:#fff;--f:400 clamp(30px,2.9vw,46px)/1.1 Ten"><img src="preview/tort/3.webp" alt=""><div><h2>Glazura</h2><p>Torni glazura și toată pagina își schimbă culoarea.</p></div></a>
+<a href="4-felia/index.html" style="--b:#b8e2c8;--c:#12352a;--f:800 clamp(30px,2.9vw,46px)/1.1 Gab"><img src="preview/tort/4.webp" alt=""><div><h2>Felia</h2><p>Învârți, tai și compui un tort 3D, cu prețul pe loc.</p></div></a>
+</body>
+</html>

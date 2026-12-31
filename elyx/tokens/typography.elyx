@@ -1,0 +1,21 @@
+export size = tokens {
+  body: 17,
+  lead: 19,
+  flavour: 25,
+  title3: 23,
+  title2: 54,
+  title1: 62,
+  price: 116,
+  mobileTitle: 34,
+  mobilePrice: 64
+}
+
+export leading = tokens {
+  title: 1.12,
+  body: 1.55
+}
+
+export tracking = tokens {
+  title: -1.8%,
+  price: -3%
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pastry Lab, concept nou</title>
+<meta name="claude:search" content="Website redesign concept for a pastry studio. The first screen is sliced like a cake and parts on scroll to show the layers inside. Visitors browse flavours by their cut section, compare bento sizes, see custom cakes and compose an order message with a price estimate. Burgundy, white and pale grey, large photography, geometric type.">
+<meta name="description" content="Pastry Lab by Irina Popovici: torturi clasice, entremet și bento la comandă în Chișinău.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<header id="top">
+  <a class="logo" href="#acasa" aria-label="Pastry Lab, sus"><img class="w" src="img/logo-alb.png" alt="" width="640" height="106"><img class="k" src="img/logo.png" alt="" width="640" height="106"></a>
+  <nav id="nav" aria-label="Principal">
+    <a href="#entremet">Entremet</a><a href="#arome">Torturi clasice</a><a href="#bento">Bento</a><a href="#galerie">Personalizate</a><a href="#irina">Irina</a><a href="#cursuri">Cursuri</a>
+  </nav>
+  <a class="call" href="tel:+37368003309">0 (68) 003 309</a>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Meniu</button>
+</header>
+
+<main id="continut">
+<section class="cut" id="acasa">
+  <div class="stage">
+    <div class="inside">
+      <img src="img/taiat-red.jpg" alt="Secțiune prin entremetul Red Velvet: blat roșu, strat crocant, mousse alb și inserție de fructe de pădure" width="1680" height="1120">
+      <div class="note">
+        <h2>Mai puțin blat, mai mult rafinament.</h2>
+        <p>Entremet Red Velvet cu fructe de pădure, reinterpretat într-o formă modernă, cu mousse ușor.</p>
+        <p class="price">1.000 lei/kg</p>
+      </div>
+    </div>
+    <div class="half" id="half">
+      <div class="hero">
+        <div class="say">
+          <h1>Deserturi premium, personalizate până la cel mai mic detaliu.</h1>
+          <p>Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.</p>
+          <a class="btn light" href="#comanda">Compune comanda</a>
+        </div>
+        <img src="img/love.jpg" alt="Tort catifelat roșu burgund cu rozete pliate și litere aurii LOVE" width="1680" height="2100" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="entremet" id="entremet">
+  <h2>Un entremet se judecă după secțiune.</h2>
+  <article>
+    <img src="img/entremet-mango.jpg" alt="Secțiune prin entremetul cu mango, cocos și fructul pasiunii" width="1300" height="498" loading="lazy">
+    <div><h3>Mango, cocos, fructul pasiunii</h3><p>Mousse aerat cu note tropicale, foarte fin. Gust viu, dar elegant, cu foarte puțin blat.</p><button class="link" data-pick="Entremet|Mango, cocos, fructul pasiunii">Alege Mango</button></div>
+  </article>
+  <article>
+    <img src="img/entremet-black.jpg" alt="Secțiune prin entremetul Black Forest cu vișină și ciocolată" width="1300" height="590" loading="lazy">
+    <div><h3>Black Forest</h3><p>Vișină în ciocolată. O versiune de lux a clasicului Black Forest.</p><button class="link" data-pick="Entremet|Black Forest">Alege Black Forest</button></div>
+  </article>
+</section>
+
+<section class="arome" id="arome">
+  <div class="pick">
+    <h2>Torturi clasice</h2>
+    <p>Zece arome, 750 lei/kg. Alege una ca să o vezi tăiată.</p>
+    <fieldset id="list"><legend class="vh">Aroma tortului</legend></fieldset>
+    <button class="btn" id="take">Comandă aroma aceasta</button>
+  </div>
+  <div class="strata" id="strata" role="img" aria-live="polite"></div>
+</section>
+
+<section class="bento" id="bento">
+  <div class="plate"><img id="bimg" src="img/b-funda.jpg" alt="Tort bento alb cu fundă modelată" width="900" height="1125" loading="lazy"></div>
+  <div class="info">
+    <h2>Bento, un tort mic pentru câțiva oameni.</h2>
+    <div class="seg" role="radiogroup" aria-label="Mărimea bento">
+      <label><input type="radio" name="size" value="mic" id="s-mic">Mic</label>
+      <label><input type="radio" name="size" value="mare" id="s-mare" checked>Mare</label>
+    </div>
+    <p class="big"><span id="bprice">750</span> lei</p>
+    <p id="bmeta">700–800 g, pentru 4–5 persoane</p>
+    <h3>Bento entremet, în patru forme</h3>
+    <ul class="forms" id="forms"></ul>
+  </div>
+</section>
+
+<section class="black">
+  <img src="img/negru.jpg" alt="Entremet negru catifelat, răsucit în formă de inel, cu foiță argintie" width="1680" height="2099" loading="lazy">
+  <h2>Vii cu o idee. O modelăm până devine tort.</h2>
+</section>
+
+<section class="galerie" id="galerie">
+  <div class="head"><h2>Torturi personalizate</h2><div class="nav"><button id="prev" aria-label="Înapoi"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Înainte"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Galerie de torturi"></div>
+</section>
+
+<section class="irina" id="irina">
+  <img src="img/irina.jpg" alt="Irina Popovici în tunică albă de cofetar" width="954" height="1024" loading="lazy">
+  <div><h2>Totul a început cu un tort pentru ziua fiicei.</h2>
+  <p>Irina Popovici lucrează în cofetărie de peste 10 ani. Azi creează torturi, entremet și candy bar-uri în laboratorul ei din Chișinău și îi învață și pe alții cum se fac.</p>
+  <a class="link" href="https://www.instagram.com/iri_popovici/">Lucrările ei pe Instagram</a></div>
+</section>
+
+<section class="cursuri" id="cursuri">
+  <h2>Masterclass Event and Wedding cakes</h2>
+  <p class="lead">Trei zile, cinci torturi, lucrate alături de Irina.</p>
+  <ul><li>Latte Caramel</li><li>Poppy Lime</li><li>Yoghurt Blueberry</li><li>Chocolate Passion</li><li>Pink Jasmin</li></ul>
+  <p>Pentru următoarea ediție, sună la <a href="tel:+37369204040">0 (69) 204 040</a>.</p>
+</section>
+
+<section class="comanda" id="comanda">
+  <div class="form">
+    <h2>Compune comanda</h2>
+    <form id="f">
+      <div class="seg" role="radiogroup" aria-label="Tipul tortului" id="types"></div>
+      <label for="flavour">Aroma</label><span class="sel"><select id="flavour"></select></span>
+      <div id="kgbox"><label for="kg">Greutate <output id="kgout" for="kg"></output></label><input id="kg" type="range" min="1" max="6" step="0.5" value="2"></div>
+      <div id="szbox" hidden><label for="bsize">Mărime</label><span class="sel"><select id="bsize"><option value="mic">Mic, 400–500 g</option><option value="mare">Mare, 700–800 g</option></select></span></div>
+      <label for="day">Data evenimentului</label><span class="sel zi"><input id="day" type="date"></span>
+    </form>
+  </div>
+  <div class="ticket">
+    <p class="big"><span id="sum"></span> lei</p>
+    <p class="fine">Estimare după prețul pe kilogram. Decorul și suma finală se confirmă la telefon.</p>
+    <p id="msg"></p>
+    <div class="acts"><button class="btn light" id="copy">Copiază mesajul</button><a class="btn line" href="tel:+37368003309">Sună 0 (68) 003 309</a></div>
+    <p class="fine" role="status" id="stat"></p>
+  </div>
+</section>
+</main>
+<footer>
+  <img src="img/logo-alb.png" alt="Irina Popovici Pastry Lab" width="640" height="106">
+  <address>str. Grigore Vieru 16, Chișinău<br><a href="tel:+37368003309">0 (68) 003 309</a><br><a href="tel:+37369204040">0 (69) 204 040</a></address>
+  <nav aria-label="Rețele sociale"><a href="https://www.instagram.com/pastrylab_iri_popovici">Instagram</a><a href="https://www.facebook.com/irinapopovici17">Facebook</a><a href="https://www.tiktok.com/@iri_popovici">TikTok</a><a href="https://www.youtube.com/@irinapopovici_">YouTube</a></nav>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

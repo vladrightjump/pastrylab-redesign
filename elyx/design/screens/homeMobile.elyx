@@ -1,0 +1,48 @@
+import "design/blocks/hero.elyx" as hero
+import "design/blocks/cut.elyx" as cut
+import "design/blocks/entremet.elyx" as entremet
+import "design/blocks/flavours.elyx" as flavours
+import "design/blocks/bento.elyx" as bento
+import "design/blocks/custom.elyx" as custom
+import "design/blocks/about.elyx" as about
+import "design/blocks/order.elyx" as order
+
+export homeMobile = frame {
+  width: 390px,
+  layout: {stack: {direction: .column}},
+  children: [
+    sHero,
+    sOpened,
+    sEntremet,
+    sFlavours,
+    sBento,
+    sStatement,
+    sGallery,
+    sAbout,
+    sCourses,
+    sOrder,
+    sFooter
+  ],
+
+  sHero = frame : hero.heroMobile {}
+
+  sOpened = frame : cut.openedMobile {}
+
+  sEntremet = frame : entremet.entremetMobile {}
+
+  sFlavours = frame : flavours.flavoursMobile {}
+
+  sBento = frame : bento.bentoMobile {}
+
+  sStatement = frame : custom.statementMobile {}
+
+  sGallery = frame : custom.galleryMobile {}
+
+  sAbout = frame : about.aboutMobile {}
+
+  sCourses = frame : about.coursesMobile {}
+
+  sOrder = frame : order.orderMobile {}
+
+  sFooter = frame : order.footerMobile {}
+}

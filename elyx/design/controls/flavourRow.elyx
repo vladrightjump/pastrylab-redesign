@@ -1,0 +1,30 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+
+@variants(rowSelected)
+export row = frame {
+  doc: "One flavour. Selecting it wipes the cut photo in from left to right.",
+  height: 44px,
+  width: 440px,
+  layout: {stack: {align-items: .center}},
+  children: rowLabel,
+
+  rowLabel = text {
+    contents: "Red Velvet",
+    font-size: typo.size.flavour,
+    fill: colors.neutral.soft
+  }
+}
+
+export rowSelected = frame : row {
+  top: 60px,
+  padding-left: 18px,
+
+  rowLabel {
+    contents: "Vișină și stracciatella",
+    fill[0].color: colors.brand.wine
+  }
+}

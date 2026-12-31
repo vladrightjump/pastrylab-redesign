@@ -1,0 +1,28 @@
+{
+  "assets": {
+    "include": [
+      "images",
+      "icons"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "fonts"
+    ]
+  },
+  "files": {
+    "include": [
+      "."
+    ]
+  },
+  "defaults": {
+    "text": {
+      "font": {
+        "family": "Jost",
+        "style": "Regular"
+      },
+      "fontSize": 17,
+      "fontWeight": 400
+    }
+  }
+}

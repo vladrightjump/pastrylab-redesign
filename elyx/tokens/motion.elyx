@@ -1,0 +1,3 @@
+// Motion tokens shared by designs 2, 3 and 4. Durations in milliseconds, springs as stiffness and damping.
+export time = tokens { press: 160, hover: 200, reveal: 760, melt: 1150, price: 420, sheet: 500 }
+export spring = tokens { cameraStiffness: 38, cameraDamping: 12, pointerStiffness: 60, pointerDamping: 13, dripStiffness: 46, dripDamping: 7, jellyStiffness: 150, jellyDamping: 8 }

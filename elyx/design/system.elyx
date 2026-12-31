@@ -1,0 +1,339 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "design/controls/segmented.elyx" as segmented
+import "design/controls/field.elyx" as field
+import "design/controls/flavourRow.elyx" as flavourRow
+import "icons/stea.svg" as stea
+import "icons/inima.svg" as inima
+import "icons/floare.svg" as floare
+import "icons/patrat.svg" as patrat
+
+export system = frame {
+  width: 1440px,
+  height: 1560px,
+  fill: colors.neutral.paper,
+  children: [head, swatches, tTitle, tTitle2, tPrice, tBody, tNote, ctl, dark],
+
+  head = text {
+    contents: "Pastry Lab, sistemul de design",
+    font-size: typo.size.title2,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    left: 64px,
+    top: 64px
+  }
+
+  swatches = frame {
+    left: 64px,
+    top: 176px,
+    layout: {stack: {}},
+    children: [w0, w1, w2, w3, w4, w5],
+    border: {color: colors.neutral.marble, width: 1px},
+
+    w0 = frame {
+      width: 420px,
+      height: 260px,
+      fill: colors.brand.wine,
+      children: [w0N, w0H],
+
+      w0N = text {
+        left: 16px,
+        top: 14px,
+        contents: "Vin",
+        font-size: typo.size.body,
+        font-style: "Medium",
+        fill: colors.neutral.paper
+      }
+
+      w0H = text {
+        left: 16px,
+        bottom: 14px,
+        contents: "#5B1F24",
+        font-size: typo.size.body,
+        fill: colors.neutral.paper
+      }
+    }
+
+    w1 = frame {
+      width: 220px,
+      height: 260px,
+      fill: colors.brand.wineDeep,
+      children: [w1N, w1H],
+
+      w1N = text {
+        left: 16px,
+        top: 14px,
+        contents: "Vin adânc",
+        font-size: typo.size.body,
+        font-style: "Medium",
+        fill: colors.neutral.paper
+      }
+
+      w1H = text {
+        left: 16px,
+        bottom: 14px,
+        contents: "#401317",
+        font-size: typo.size.body,
+        fill: colors.neutral.paper
+      }
+    }
+
+    w2 = frame {
+      width: 130px,
+      height: 260px,
+      fill: colors.brand.velvet,
+      children: [w2N, w2H],
+
+      w2N = text {
+        left: 16px,
+        top: 14px,
+        contents: "Catifea",
+        font-size: typo.size.body,
+        font-style: "Medium",
+        fill: colors.neutral.paper
+      }
+
+      w2H = text {
+        left: 16px,
+        bottom: 14px,
+        contents: "#C4232F",
+        font-size: typo.size.body,
+        fill: colors.neutral.paper
+      }
+    }
+
+    w3 = frame {
+      width: 260px,
+      height: 260px,
+      fill: colors.neutral.marble,
+      children: [w3N, w3H],
+
+      w3N = text {
+        left: 16px,
+        top: 14px,
+        contents: "Marmură",
+        font-size: typo.size.body,
+        font-style: "Medium",
+        fill: colors.neutral.ink
+      }
+
+      w3H = text {
+        left: 16px,
+        bottom: 14px,
+        contents: "#E9E6E8",
+        font-size: typo.size.body,
+        fill: colors.neutral.ink
+      }
+    }
+
+    w4 = frame {
+      width: 162px,
+      height: 260px,
+      fill: colors.neutral.paper,
+      children: [w4N, w4H],
+
+      w4N = text {
+        left: 16px,
+        top: 14px,
+        contents: "Hârtie",
+        font-size: typo.size.body,
+        font-style: "Medium",
+        fill: colors.neutral.ink
+      }
+
+      w4H = text {
+        left: 16px,
+        bottom: 14px,
+        contents: "#FFFFFF",
+        font-size: typo.size.body,
+        fill: colors.neutral.ink
+      }
+    }
+
+    w5 = frame {
+      width: 120px,
+      height: 260px,
+      fill: colors.neutral.ink,
+      children: [w5N, w5H],
+
+      w5N = text {
+        left: 16px,
+        top: 14px,
+        contents: "Cerneală",
+        font-size: typo.size.body,
+        font-style: "Medium",
+        fill: colors.neutral.paper
+      }
+
+      w5H = text {
+        left: 16px,
+        bottom: 14px,
+        contents: "#151515",
+        font-size: typo.size.body,
+        fill: colors.neutral.paper
+      }
+    }
+  }
+
+  tTitle = text {
+    contents: "Deserturi premium",
+    font-size: typo.size.title1,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    left: 64px,
+    top: 520px
+  }
+
+  tTitle2 = text {
+    contents: "Torturi clasice",
+    font-size: typo.size.title2,
+    line-height: typo.leading.title,
+    letter-spacing: typo.tracking.title,
+    fill: colors.neutral.ink,
+    left: 64px,
+    top: 610px
+  }
+
+  tPrice = text {
+    left: 64px,
+    top: 690px,
+    contents: "750 lei/kg",
+    font-size: typo.size.price,
+    font-style: "Light",
+    letter-spacing: typo.tracking.price,
+    fill: colors.brand.wine
+  }
+
+  tBody = text {
+    contents: "Mousse aerat cu note tropicale, foarte fin. Gust viu, dar elegant, cu foarte puțin blat.",
+    font-size: typo.size.body,
+    line-height: typo.leading.body,
+    fill: colors.neutral.ink,
+    left: 64px,
+    top: 850px,
+    width: 420px
+  }
+
+  tNote = text {
+    contents: "Jost, un singur font. Titluri Regular 62 și 54, prețuri Light 116, text 17. Colțuri drepte, fără umbre. Mișcarea are o singură regulă: cuțitul trece o dată, înclinat, de la stânga la dreapta.",
+    font-size: typo.size.lead,
+    line-height: typo.leading.body,
+    fill: colors.neutral.soft,
+    left: 756px,
+    top: 530px,
+    width: 560px
+  }
+
+  ctl = frame {
+    left: 64px,
+    top: 1000px,
+    width: 656px,
+    height: 496px,
+    fill: colors.neutral.marble,
+    children: [cBtn, cLink, cRow, cRowS, cRow2],
+
+    cBtn = frame : button.primary {
+      left: 40px,
+      top: 40px
+    }
+
+    cLink = frame : button.textLink {
+      left: 320px,
+      top: 44px
+    }
+
+    cRowS = frame : flavourRow.rowSelected {
+      left: 40px,
+      top: 150px
+    }
+
+    cRow = frame : flavourRow.row {
+      left: 40px,
+      top: 200px
+    }
+
+    cRow2 = frame : flavourRow.row {
+      left: 40px,
+      top: 250px,
+
+      rowLabel {
+        contents: "Snickers"
+      }
+    }
+  }
+
+  dark = frame {
+    left: 720px,
+    top: 1000px,
+    width: 656px,
+    height: 496px,
+    fill: colors.brand.wine,
+    children: [dBtn, dOut, dSeg, dField, dSlide, dIcons],
+
+    dBtn = frame : button.light {
+      left: 40px,
+      top: 40px
+    }
+
+    dOut = frame : button.outline {
+      left: 250px,
+      top: 40px
+    }
+
+    dSeg = frame : segmented.sizes {
+      left: 40px,
+      top: 128px
+    }
+
+    dField = frame : field.field {
+      left: 40px,
+      top: 210px
+    }
+
+    dSlide = frame : field.slider {
+      left: 40px,
+      top: 320px
+    }
+
+    dIcons = frame {
+      left: 40px,
+      top: 412px,
+      layout: {stack: {item-gap: 20px}},
+      children: [i0, i1, i2, i3],
+
+      i0 = asset {
+        width: 52px,
+        height: 52px,
+        contents: stea,
+        fill: colors.neutral.paper
+      }
+
+      i1 = asset {
+        width: 52px,
+        height: 52px,
+        contents: inima,
+        fill: colors.neutral.paper
+      }
+
+      i2 = asset {
+        width: 52px,
+        height: 52px,
+        contents: floare,
+        fill: colors.neutral.paper
+      }
+
+      i3 = asset {
+        width: 52px,
+        height: 52px,
+        contents: patrat,
+        fill: colors.neutral.paper
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "images/logo.png" as logo
+import "images/logo-alb.png" as logo_alb
+
+export onPhoto = frame {
+  top: 0px,
+  width: 1440px,
+  height: spacing.size.headerDesktop,
+  padding: [0px, spacing.gutter.desktop],
+  fill: colors.brand.wine,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  children: [onPhotoLogo, onPhotoLinks],
+
+  onPhotoLogo = asset {
+    width: 186px,
+    height: 31px,
+    contents: logo_alb
+  }
+
+  onPhotoLinks = frame {
+    layout: {stack: {item-gap: 26px}},
+    children: [l0, l1, l2, l3, l4, l5, l6],
+
+    l0 = text {
+      contents: "Entremet",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+
+    l1 = text {
+      contents: "Torturi clasice",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+
+    l2 = text {
+      contents: "Bento",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+
+    l3 = text {
+      contents: "Personalizate",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+
+    l4 = text {
+      contents: "Irina",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+
+    l5 = text {
+      contents: "Cursuri",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+
+    l6 = text {
+      contents: "0 (68) 003 309",
+      font-size: typo.size.body,
+      fill: colors.neutral.paper
+    }
+  }
+}
+
+export onPhotoMobile = frame {
+  top: 0px,
+  left: 1500px,
+  width: 390px,
+  height: spacing.size.headerMobile,
+  padding: [0px, spacing.gutter.mobile],
+  fill: colors.brand.wine,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  children: [onPhotoMLogo, onPhotoMenu],
+
+  onPhotoMLogo = asset {
+    width: 148px,
+    height: 25px,
+    contents: logo_alb
+  }
+
+  onPhotoMenu = text {
+    contents: "Meniu",
+    font-size: typo.size.body,
+    fill: colors.neutral.paper
+  }
+}
+
+export onPaper = frame {
+  top: 100px,
+  width: 1440px,
+  height: spacing.size.headerDesktop,
+  padding: [0px, spacing.gutter.desktop],
+  fill: colors.neutral.paper,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  children: [onPaperLogo, onPaperLinks],
+
+  onPaperLogo = asset {
+    width: 186px,
+    height: 31px,
+    contents: logo
+  }
+
+  onPaperLinks = frame {
+    layout: {stack: {item-gap: 26px}},
+    children: [l0, l1, l2, l3, l4, l5, l6],
+
+    l0 = text {
+      contents: "Entremet",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+
+    l1 = text {
+      contents: "Torturi clasice",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+
+    l2 = text {
+      contents: "Bento",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+
+    l3 = text {
+      contents: "Personalizate",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+
+    l4 = text {
+      contents: "Irina",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+
+    l5 = text {
+      contents: "Cursuri",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+
+    l6 = text {
+      contents: "0 (68) 003 309",
+      font-size: typo.size.body,
+      fill: colors.neutral.ink
+    }
+  }
+}
+
+export onPaperMobile = frame {
+  top: 100px,
+  left: 1500px,
+  width: 390px,
+  height: spacing.size.headerMobile,
+  padding: [0px, spacing.gutter.mobile],
+  fill: colors.neutral.paper,
+  layout: {stack: {align-items: .center, justify-content: .space-between}},
+  children: [onPaperMLogo, onPaperMenu],
+
+  onPaperMLogo = asset {
+    width: 148px,
+    height: 25px,
+    contents: logo
+  }
+
+  onPaperMenu = text {
+    contents: "Meniu",
+    font-size: typo.size.body,
+    fill: colors.neutral.ink
+  }
+}

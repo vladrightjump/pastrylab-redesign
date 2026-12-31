@@ -1,0 +1,66 @@
+use "fonts/Unbounded800.ttf"
+use "fonts/Onest.ttf"
+use "fonts/Jost.ttf"
+import "tokens/worlds.elyx" as w
+import "images/c-dragoste.png" as dragoste
+import "images/c-funde.png" as funde
+import "images/c-albastru.png" as albastru
+import "images/c-petale.png" as petale
+export runwayOpen = frame {left: 0px, doc: "Opening look. Headline first, then the cake walks forward to its mark.", width: 1440px, height: 900px, overflow: .clip, fill: w.runway.rose, children: [brandName, links, floor, title, shade, hero, cap, go],
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.runway.wine}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Colecții", font-family: "Onest", font-size: 17, fill: w.runway.wine}
+n1 = text {contents: "Arome", font-family: "Onest", font-size: 17, fill: w.runway.wine}
+n2 = text {contents: "Candy bar", font-family: "Onest", font-size: 17, fill: w.runway.wine}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.runway.wine}
+n4 = text {contents: "Comandă", font-family: "Onest", font-size: 17, fill: w.runway.wine}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.runway.wine}}
+floor = shape {type: .ellipse, left: 100px, top: 720px, width: 1240px, height: 252px, fill: w.runway.roseFloor}
+title = text {left: 0px, top: 92px, width: 1440px, contents: "Torturi care\nîși fac intrarea", font-family: "Unbounded 800", font-size: 112, line-height: 1, letter-spacing: -4.5%, fill: w.runway.wine, align: .center}
+shade = shape {type: .ellipse, left: 480px, top: 822px, width: 480px, height: 56px, fill: #1A050833}
+hero = shape {type: .rect, left: 447.0px, top: 354.0px, width: 546.0px, height: 504.0px, fill: {image: {ref: dragoste}}}
+cap = text {left: 64px, top: 668px, width: 300px, contents: "Catifea, funde și flori de zahăr, făcute la comandă în Chișinău de Irina Popovici.", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.runway.wine}
+go = frame {left: 64px, top: 776px, height: 54px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.runway.wine, children: lb, lb = text {contents: "Comandă un tort", font-family: "Onest", font-size: 17, fill: w.runway.rose}}
+}
+export runwayBow = frame {left: 1520px, doc: "Runway stop. The cake walks in from the horizon, a spotlight opens this colour, the name sits behind it.", width: 1440px, height: 900px, overflow: .clip, fill: w.runway.tomato, children: [brandName, links, floor, title, shade, hero, cap, go],
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.runway.plum}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Colecții", font-family: "Onest", font-size: 17, fill: w.runway.plum}
+n1 = text {contents: "Arome", font-family: "Onest", font-size: 17, fill: w.runway.plum}
+n2 = text {contents: "Candy bar", font-family: "Onest", font-size: 17, fill: w.runway.plum}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.runway.plum}
+n4 = text {contents: "Comandă", font-family: "Onest", font-size: 17, fill: w.runway.plum}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.runway.plum}}
+floor = shape {type: .ellipse, left: 100px, top: 720px, width: 1240px, height: 252px, fill: w.runway.tomatoFloor}
+title = text {left: 0px, top: 160px, width: 1440px, contents: "Funda", font-family: "Unbounded 800", font-size: 330, line-height: 1, letter-spacing: -4.5%, fill: w.runway.plum, align: .center}
+shade = shape {type: .ellipse, left: 510px, top: 830px, width: 420px, height: 56px, fill: #1A050833}
+hero = shape {type: .rect, left: 529.9px, top: 166.0px, width: 380.3px, height: 690.0px, fill: {image: {ref: funde}}}
+cap = text {left: 64px, top: 700px, width: 300px, contents: "Trei etaje și o fundă modelată de mână.", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.runway.plum}
+go = frame {left: 64px, top: 776px, height: 54px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.runway.plum, children: lb, lb = text {contents: "Vreau ceva asemănător", font-family: "Onest", font-size: 17, fill: w.runway.tomato}}
+}
+export runwayPetals = frame {left: 3040px, doc: "Runway stop. The cake walks in from the horizon, a spotlight opens this colour, the name sits behind it.", width: 1440px, height: 900px, overflow: .clip, fill: w.runway.forest, children: [brandName, links, floor, title, shade, hero, cap, go],
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.runway.mint}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Colecții", font-family: "Onest", font-size: 17, fill: w.runway.mint}
+n1 = text {contents: "Arome", font-family: "Onest", font-size: 17, fill: w.runway.mint}
+n2 = text {contents: "Candy bar", font-family: "Onest", font-size: 17, fill: w.runway.mint}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.runway.mint}
+n4 = text {contents: "Comandă", font-family: "Onest", font-size: 17, fill: w.runway.mint}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.runway.mint}}
+floor = shape {type: .ellipse, left: 100px, top: 720px, width: 1240px, height: 252px, fill: w.runway.forestFloor}
+title = text {left: 0px, top: 185px, width: 1440px, contents: "Petale", font-family: "Unbounded 800", font-size: 290, line-height: 1, letter-spacing: -4.5%, fill: w.runway.mint, align: .center}
+shade = shape {type: .ellipse, left: 510px, top: 830px, width: 420px, height: 56px, fill: #1A050833}
+hero = shape {type: .rect, left: 489.8px, top: 156.0px, width: 460.4px, height: 700.0px, fill: {image: {ref: petale}}}
+cap = text {left: 64px, top: 700px, width: 300px, contents: "Dantelă decupată și flori de zahăr.", font-family: "Onest", font-size: 19, line-height: 1.4, letter-spacing: 0%, fill: w.runway.mint}
+go = frame {left: 64px, top: 776px, height: 54px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.runway.mint, children: lb, lb = text {contents: "Vreau ceva asemănător", font-family: "Onest", font-size: 17, fill: w.runway.forest}}
+}
+export runwayPhone = frame {left: 4560px, doc: "Phone. Same stage, controls at thumb height.", width: 390px, height: 844px, overflow: .clip, fill: w.runway.rose, children: [brandName, menu, floor, title, shade, hero, cap, go],
+brandName = text {left: 20px, top: 22px, width: 220px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 18, line-height: 1.2, letter-spacing: 4%, fill: w.runway.wine}
+menu = text {left: 310px, top: 22px, width: 60px, contents: "Meniu", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.runway.wine}
+floor = shape {type: .ellipse, left: -98px, top: 565px, width: 585px, height: 135px, fill: w.runway.roseFloor}
+title = text {left: 0px, top: 98px, width: 390px, contents: "Torturi care\nîși fac intrarea", font-family: "Unbounded 800", font-size: 39, line-height: 1, letter-spacing: -4.5%, fill: w.runway.wine, align: .center}
+shade = shape {type: .ellipse, left: 45px, top: 612px, width: 300px, height: 56px, fill: #1A050833}
+hero = shape {type: .rect, left: 9.8px, top: 304.0px, width: 370.5px, height: 342.0px, fill: {image: {ref: dragoste}}}
+cap = text {left: 20px, top: 698px, width: 340px, contents: "Catifea, funde și flori de zahăr, făcute la comandă în Chișinău de Irina Popovici.", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.runway.wine}
+go = frame {left: 20px, top: 766px, height: 54px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.runway.wine, children: lb, lb = text {contents: "Comandă un tort", font-family: "Onest", font-size: 17, fill: w.runway.rose}}
+}

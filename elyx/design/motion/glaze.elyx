@@ -1,0 +1,85 @@
+use "fonts/TenorSans-Regular.ttf"
+use "fonts/Onest.ttf"
+use "fonts/Jost.ttf"
+import "tokens/worlds.elyx" as w
+import "images/glazed.png" as glazed
+import "images/entremet-mango.jpg" as entre
+export glazeOpen = frame {left: 0px, doc: "Hold on the cake to pour. The chosen glaze also repaints the page.", width: 1440px, height: 900px, overflow: .clip, fill: w.glaze.cobalt, children: [brandName, links, title, cap, dot0, dt0, dot1, dt1, dot2, dt2, dot3, dt3, dot4, dt4, dot5, dt5, go, again, cakeArt],
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.ink.white}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Entremet", font-family: "Onest", font-size: 17, fill: w.ink.white}
+n1 = text {contents: "Arome", font-family: "Onest", font-size: 17, fill: w.ink.white}
+n2 = text {contents: "Bento", font-family: "Onest", font-size: 17, fill: w.ink.white}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.ink.white}
+n4 = text {contents: "Comandă", font-family: "Onest", font-size: 17, fill: w.ink.white}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.ink.white}}
+title = text {left: 64px, top: 300px, width: 620px, contents: "Toarnă\nglazura", font-family: "Tenor Sans", font-size: 124, line-height: 0.95, letter-spacing: -4.5%, fill: w.ink.white}
+cap = text {left: 64px, top: 570px, width: 440px, contents: "Alege o culoare și ține apăsat pe tort. Restul îl facem noi, la comandă, în Chișinău.", font-family: "Onest", font-size: 20, line-height: 1.5, letter-spacing: 0%, fill: w.ink.white}
+dot0 = shape {type: .ellipse, left: 72px, top: 664px, width: 46px, height: 54px, fill: w.glaze.mango}
+dt0 = text {left: 52px, top: 722px, width: 86px, contents: "Mango", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot1 = shape {type: .ellipse, left: 154px, top: 664px, width: 46px, height: 46px, fill: w.glaze.chocolate}
+dt1 = text {left: 134px, top: 722px, width: 86px, contents: "Ciocolată", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot2 = shape {type: .ellipse, left: 236px, top: 664px, width: 46px, height: 46px, fill: w.glaze.cherry}
+dt2 = text {left: 216px, top: 722px, width: 86px, contents: "Vișină", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot3 = shape {type: .ellipse, left: 318px, top: 664px, width: 46px, height: 46px, fill: w.glaze.pistachio}
+dt3 = text {left: 298px, top: 722px, width: 86px, contents: "Fistic", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot4 = shape {type: .ellipse, left: 400px, top: 664px, width: 46px, height: 46px, fill: w.glaze.blueberry}
+dt4 = text {left: 380px, top: 722px, width: 86px, contents: "Afine", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot5 = shape {type: .ellipse, left: 482px, top: 664px, width: 46px, height: 46px, fill: w.glaze.caramel}
+dt5 = text {left: 462px, top: 722px, width: 86px, contents: "Caramel", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+go = frame {left: 64px, top: 776px, height: 54px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.glaze.mango, children: lb, lb = text {contents: "Vreau glazura asta", font-family: "Onest", font-size: 17, fill: w.glaze.ink}}
+again = frame {left: 284px, top: 776px, height: 54px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, border: {color: w.ink.white, width: 1px}, children: lb, lb = text {contents: "Toarnă din nou", font-family: "Onest", font-size: 17, fill: w.ink.white}}
+cakeArt = shape {type: .rect, left: 590.0px, top: 100.0px, width: 836.0px, height: 836.0px, fill: {image: {ref: glazed}}}
+}
+export glazeFlood = frame {left: 1520px, doc: "Scrolling floods the screen with the chosen glaze, which becomes the next section.", width: 1440px, height: 900px, overflow: .clip, fill: w.glaze.cobalt, children: [title, cakeArt, pool, dr0, dr1, dr2, dr3, dr4, dr5, dr6, dr7, dr8, dr9, dr10, dr11, dr12, brandName, links],
+title = text {left: 64px, top: 300px, width: 620px, contents: "Toarnă\nglazura", font-family: "Tenor Sans", font-size: 124, line-height: 0.95, letter-spacing: -4.5%, fill: w.ink.white}
+cakeArt = shape {type: .rect, left: 590.0px, top: 100.0px, width: 836.0px, height: 836.0px, fill: {image: {ref: glazed}}}
+pool = frame {left: 0px, top: 0px, width: 1440px, height: 300px, fill: w.glaze.mango}
+dr0 = frame {left: 22.3px, top: 280px, width: 66.2px, height: 110.9px, corner-radius: 33.1px, fill: w.glaze.mango}
+dr1 = frame {left: 131.6px, top: 280px, width: 69.1px, height: 126.5px, corner-radius: 34.5px, fill: w.glaze.mango}
+dr2 = frame {left: 245.3px, top: 280px, width: 63.2px, height: 200.5px, corner-radius: 31.6px, fill: w.glaze.mango}
+dr3 = frame {left: 348.5px, top: 280px, width: 78.3px, height: 320.1px, corner-radius: 39.1px, fill: w.glaze.mango}
+dr4 = frame {left: 460.7px, top: 280px, width: 75.6px, height: 146.6px, corner-radius: 37.8px, fill: w.glaze.mango}
+dr5 = frame {left: 573.5px, top: 280px, width: 71.5px, height: 163.0px, corner-radius: 35.8px, fill: w.glaze.mango}
+dr6 = frame {left: 687.5px, top: 280px, width: 65.1px, height: 111.9px, corner-radius: 32.5px, fill: w.glaze.mango}
+dr7 = frame {left: 797.9px, top: 280px, width: 65.8px, height: 358.2px, corner-radius: 32.9px, fill: w.glaze.mango}
+dr8 = frame {left: 903.2px, top: 280px, width: 76.7px, height: 322.0px, corner-radius: 38.4px, fill: w.glaze.mango}
+dr9 = frame {left: 1014.2px, top: 280px, width: 76.2px, height: 138.0px, corner-radius: 38.1px, fill: w.glaze.mango}
+dr10 = frame {left: 1129.3px, top: 280px, width: 67.5px, height: 268.1px, corner-radius: 33.8px, fill: w.glaze.mango}
+dr11 = frame {left: 1236.3px, top: 280px, width: 75.0px, height: 336.4px, corner-radius: 37.5px, fill: w.glaze.mango}
+dr12 = frame {left: 1345.8px, top: 280px, width: 77.6px, height: 106.0px, corner-radius: 38.8px, fill: w.glaze.mango}
+brandName = text {left: 64px, top: 22px, width: 300px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 20, line-height: 1.2, letter-spacing: 4%, fill: w.glaze.ink}
+links = frame {right: 64px, top: 22px, layout: {stack: {item-gap: 26px}}, children: [n0, n1, n2, n3, n4, n5],
+n0 = text {contents: "Entremet", font-family: "Onest", font-size: 17, fill: w.glaze.ink}
+n1 = text {contents: "Arome", font-family: "Onest", font-size: 17, fill: w.glaze.ink}
+n2 = text {contents: "Bento", font-family: "Onest", font-size: 17, fill: w.glaze.ink}
+n3 = text {contents: "Cursuri", font-family: "Onest", font-size: 17, fill: w.glaze.ink}
+n4 = text {contents: "Comandă", font-family: "Onest", font-size: 17, fill: w.glaze.ink}
+n5 = text {contents: "0 (68) 003 309", font-family: "Onest", font-size: 17, fill: w.glaze.ink}}
+}
+export glazeEntremet = frame {left: 3040px, doc: "The next flavour pours down over the last one.", width: 1440px, height: 900px, overflow: .clip, fill: w.glaze.mango, children: [title, cap, ph],
+title = text {left: 64px, top: 110px, width: 800px, contents: "Trei entremeturi,\ntăiate drept prin mijloc", font-family: "Tenor Sans", font-size: 76, line-height: 1.04, letter-spacing: -3.5%, fill: w.glaze.ink}
+cap = text {left: 950px, top: 230px, width: 400px, contents: "Mousse, inserție, blat. 1.000 lei/kg.", font-family: "Onest", font-size: 20, line-height: 1.4, letter-spacing: 0%, fill: w.glaze.ink}
+ph = shape {type: .rect, left: 64.0px, top: 330.0px, width: 1312.0px, height: 503.0px, fill: {image: {ref: entre}}}
+}
+export glazePhone = frame {left: 4560px, doc: "Phone. Swatches and actions stay under the thumb.", width: 390px, height: 844px, overflow: .clip, fill: w.glaze.cobalt, children: [brandName, menu, title, cap, cakeArt, dot0, dt0, dot1, dt1, dot2, dt2, dot3, dt3, dot4, dt4, dot5, dt5, go, again],
+brandName = text {left: 20px, top: 22px, width: 220px, contents: "IRINA POPOVICI", font-family: "Jost", font-size: 18, line-height: 1.2, letter-spacing: 4%, fill: w.ink.white}
+menu = text {left: 310px, top: 22px, width: 60px, contents: "Meniu", font-family: "Onest", font-size: 17, line-height: 1.4, letter-spacing: 0%, fill: w.ink.white}
+title = text {left: 20px, top: 84px, width: 350px, contents: "Toarnă\nglazura", font-family: "Tenor Sans", font-size: 66, line-height: 0.95, letter-spacing: -4.5%, fill: w.ink.white}
+cap = text {left: 20px, top: 222px, width: 350px, contents: "Alege o culoare și ține apăsat pe tort. Restul îl facem noi, la comandă, în Chișinău.", font-family: "Onest", font-size: 17, line-height: 1.5, letter-spacing: 0%, fill: w.ink.white}
+cakeArt = shape {type: .rect, left: 18.0px, top: 282.0px, width: 360.0px, height: 360.0px, fill: {image: {ref: glazed}}}
+dot0 = shape {type: .ellipse, left: 26px, top: 668px, width: 42px, height: 50px, fill: w.glaze.mango}
+dt0 = text {left: 6px, top: 722px, width: 82px, contents: "Mango", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot1 = shape {type: .ellipse, left: 85px, top: 668px, width: 42px, height: 42px, fill: w.glaze.chocolate}
+dt1 = text {left: 65px, top: 722px, width: 82px, contents: "Ciocolată", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot2 = shape {type: .ellipse, left: 144px, top: 668px, width: 42px, height: 42px, fill: w.glaze.cherry}
+dt2 = text {left: 124px, top: 722px, width: 82px, contents: "Vișină", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot3 = shape {type: .ellipse, left: 203px, top: 668px, width: 42px, height: 42px, fill: w.glaze.pistachio}
+dt3 = text {left: 183px, top: 722px, width: 82px, contents: "Fistic", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot4 = shape {type: .ellipse, left: 262px, top: 668px, width: 42px, height: 42px, fill: w.glaze.blueberry}
+dt4 = text {left: 242px, top: 722px, width: 82px, contents: "Afine", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+dot5 = shape {type: .ellipse, left: 321px, top: 668px, width: 42px, height: 42px, fill: w.glaze.caramel}
+dt5 = text {left: 301px, top: 722px, width: 82px, contents: "Caramel", font-family: "Onest", font-size: 14, line-height: 1.3, letter-spacing: 0%, fill: w.ink.white, align: .center}
+go = frame {left: 20px, top: 766px, height: 54px, width: 184px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, fill: w.glaze.mango, children: lb, lb = text {contents: "Vreau glazura asta", font-family: "Onest", font-size: 17, fill: w.glaze.ink}}
+again = frame {left: 216px, top: 766px, height: 54px, width: 154px, padding: [0px, 28px], corner-radius: 27px, layout: {stack: {align-items: .center, justify-content: .center}}, border: {color: w.ink.white, width: 1px}, children: lb, lb = text {contents: "Din nou", font-family: "Onest", font-size: 17, fill: w.ink.white}}
+}

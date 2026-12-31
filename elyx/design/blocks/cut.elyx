@@ -1,0 +1,426 @@
+use "fonts/Jost.ttf"
+
+import "tokens/colors.elyx" as colors
+import "tokens/spacing.elyx" as spacing
+import "tokens/typography.elyx" as typo
+import "design/controls/button.elyx" as button
+import "design/blocks/header.elyx" as header
+import "images/love.jpg" as love
+import "images/taiat-red.jpg" as taiat_red
+
+export opened = frame {
+  width: 1440px,
+  height: 900px,
+  fill: {image: {ref: taiat_red}},
+  overflow: .clip,
+  children: [openNote, openHeader],
+
+  openHeader = frame : header.onPaper {
+    left: 0px,
+    top: 0px,
+    fill[0].visible: .false
+  }
+
+  openNote = frame {
+    left: spacing.gutter.desktop,
+    right: spacing.gutter.desktop,
+    bottom: 44px,
+    layout: {stack: {align-items: .end, justify-content: .space-between}},
+    children: [openTitle, openText, openPrice],
+
+    openTitle = text {
+      contents: "Mai puțin blat, mai mult rafinament.",
+      font-size: typo.size.title2,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink,
+      width: 520px
+    }
+
+    openText = text {
+      contents: "Entremet Red Velvet cu fructe de pădure, reinterpretat într-o formă modernă, cu mousse ușor.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink,
+      width: 430px
+    }
+
+    openPrice = text {
+      contents: "1.000 lei/kg",
+      font-size: typo.size.title3,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink
+    }
+  }
+}
+
+export cutting = frame {
+  doc: "Halfway through the scroll. The hero is sliced along a slanted knife line and its two halves slide apart.",
+  top: 1000px,
+  width: 1440px,
+  height: 900px,
+  fill: {image: {ref: taiat_red}},
+  overflow: .clip,
+  children: [cutL, cutR],
+
+  cutL = frame {
+    left: -200px,
+    top: 0px,
+    width: 1208px,
+    height: 900px,
+    overflow: .clip,
+    transform: [1, -0.128, -190, 0, 1, 0],
+    children: cutLIn,
+
+    cutLIn = frame {
+      left: 200px,
+      top: 0px,
+      width: 1440px,
+      height: 900px,
+      fill: colors.brand.wine,
+      transform: [1, 0.128, 0, 0, 1, 0],
+      children: [cutLPhoto, cutLScrim, cutLText],
+
+      cutLPhoto = frame {
+        left: 46%,
+        top: 0px,
+        width: 54%,
+        height: 100%,
+        fill: {image: {ref: love}}
+      }
+
+      cutLScrim = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 150px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(25.098%, 7.451%, 9.0196%, 90.1961%)),
+              stop(100%, rgb(25.098%, 7.451%, 9.0196%, 0%))
+            ]
+          }
+        }
+      }
+
+      cutLText = frame {
+        left: spacing.gutter.desktop,
+        bottom: 72px,
+        width: 560px,
+        layout: {stack: {direction: .column, item-gap: 22px}},
+        children: [cutLTitle, cutLSub, cutLCta],
+
+        cutLTitle = text {
+          contents: "Deserturi premium, personalizate până la cel mai mic detaliu.",
+          font-size: typo.size.title1,
+          line-height: typo.leading.title,
+          letter-spacing: typo.tracking.title,
+          fill: colors.neutral.paper,
+          width: 100%
+        }
+
+        cutLSub = text {
+          contents: "Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.",
+          font-size: typo.size.lead,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper,
+          width: 340px
+        }
+
+        cutLCta = frame : button.light {}
+      }
+    }
+  }
+
+  cutR = frame {
+    left: 1008px,
+    top: 0px,
+    width: 640px,
+    height: 900px,
+    overflow: .clip,
+    transform: [1, -0.128, 290, 0, 1, 0],
+    children: cutRIn,
+
+    cutRIn = frame {
+      left: -1008px,
+      top: 0px,
+      width: 1440px,
+      height: 900px,
+      fill: colors.brand.wine,
+      transform: [1, 0.128, 0, 0, 1, 0],
+      children: [cutRPhoto, cutRScrim, cutRText],
+
+      cutRPhoto = frame {
+        left: 46%,
+        top: 0px,
+        width: 54%,
+        height: 100%,
+        fill: {image: {ref: love}}
+      }
+
+      cutRScrim = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 150px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(25.098%, 7.451%, 9.0196%, 90.1961%)),
+              stop(100%, rgb(25.098%, 7.451%, 9.0196%, 0%))
+            ]
+          }
+        }
+      }
+
+      cutRText = frame {
+        left: spacing.gutter.desktop,
+        bottom: 72px,
+        width: 560px,
+        layout: {stack: {direction: .column, item-gap: 22px}},
+        children: [cutRTitle, cutRSub, cutRCta],
+
+        cutRTitle = text {
+          contents: "Deserturi premium, personalizate până la cel mai mic detaliu.",
+          font-size: typo.size.title1,
+          line-height: typo.leading.title,
+          letter-spacing: typo.tracking.title,
+          fill: colors.neutral.paper,
+          width: 100%
+        }
+
+        cutRSub = text {
+          contents: "Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.",
+          font-size: typo.size.lead,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper,
+          width: 340px
+        }
+
+        cutRCta = frame : button.light {}
+      }
+    }
+  }
+}
+
+export openedMobile = frame {
+  left: 1520px,
+  width: 390px,
+  height: 844px,
+  fill: colors.neutral.marble,
+  overflow: .clip,
+  children: [omPhoto, omNote, omHeader],
+
+  omPhoto = frame {
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 560px,
+    fill: {image: {ref: taiat_red}}
+  }
+
+  omHeader = frame : header.onPaperMobile {
+    left: 0px,
+    top: 0px,
+    fill[0].visible: .false
+  }
+
+  omNote = frame {
+    left: spacing.gutter.mobile,
+    bottom: 36px,
+    width: 350px,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    children: [omTitle, omText, omPrice],
+
+    omTitle = text {
+      contents: "Mai puțin blat, mai mult rafinament.",
+      font-size: typo.size.mobileTitle,
+      line-height: typo.leading.title,
+      letter-spacing: typo.tracking.title,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+
+    omText = text {
+      contents: "Entremet Red Velvet cu fructe de pădure, reinterpretat într-o formă modernă, cu mousse ușor.",
+      font-size: typo.size.body,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink,
+      width: 100%
+    }
+
+    omPrice = text {
+      contents: "1.000 lei/kg",
+      font-size: typo.size.title3,
+      line-height: typo.leading.body,
+      fill: colors.neutral.ink
+    }
+  }
+}
+
+export cuttingMobile = frame {
+  left: 1520px,
+  top: 1000px,
+  width: 390px,
+  height: 844px,
+  fill: colors.neutral.marble,
+  overflow: .clip,
+  children: [cmPhoto, cmL, cmR],
+
+  cmPhoto = frame {
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 560px,
+    fill: {image: {ref: taiat_red}}
+  }
+
+  cmL = frame {
+    left: -120px,
+    top: 0px,
+    width: 343px,
+    height: 844px,
+    overflow: .clip,
+    transform: [1, -0.065, -60, 0, 1, 0],
+    children: cmLIn,
+
+    cmLIn = frame {
+      left: 120px,
+      top: 0px,
+      width: 390px,
+      height: 844px,
+      fill: colors.brand.wine,
+      transform: [1, 0.065, 0, 0, 1, 0],
+      children: [cmLPhoto, cmLScrim, cmLText],
+
+      cmLPhoto = frame {
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 540px,
+        fill: {image: {ref: love}}
+      }
+
+      cmLScrim = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 150px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(25.098%, 7.451%, 9.0196%, 90.1961%)),
+              stop(100%, rgb(25.098%, 7.451%, 9.0196%, 0%))
+            ]
+          }
+        }
+      }
+
+      cmLText = frame {
+        left: spacing.gutter.mobile,
+        bottom: 32px,
+        width: 350px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [cmLTitle, cmLSub, cmLCta],
+
+        cmLTitle = text {
+          contents: "Deserturi premium, personalizate până la cel mai mic detaliu.",
+          font-size: typo.size.mobileTitle,
+          line-height: typo.leading.title,
+          letter-spacing: typo.tracking.title,
+          fill: colors.neutral.paper,
+          width: 100%
+        }
+
+        cmLSub = text {
+          contents: "Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper,
+          width: 100%
+        }
+
+        cmLCta = frame : button.light {}
+      }
+    }
+  }
+
+  cmR = frame {
+    left: 223px,
+    top: 0px,
+    width: 260px,
+    height: 844px,
+    overflow: .clip,
+    transform: [1, -0.065, 75, 0, 1, 0],
+    children: cmRIn,
+
+    cmRIn = frame {
+      left: -223px,
+      top: 0px,
+      width: 390px,
+      height: 844px,
+      fill: colors.brand.wine,
+      transform: [1, 0.065, 0, 0, 1, 0],
+      children: [cmRPhoto, cmRScrim, cmRText],
+
+      cmRPhoto = frame {
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 540px,
+        fill: {image: {ref: love}}
+      }
+
+      cmRScrim = shape {
+        type: .rect,
+        left: 0px,
+        top: 0px,
+        width: 100%,
+        height: 150px,
+        fill: {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [
+              stop(0%, rgb(25.098%, 7.451%, 9.0196%, 90.1961%)),
+              stop(100%, rgb(25.098%, 7.451%, 9.0196%, 0%))
+            ]
+          }
+        }
+      }
+
+      cmRText = frame {
+        left: spacing.gutter.mobile,
+        bottom: 32px,
+        width: 350px,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [cmRTitle, cmRSub, cmRCta],
+
+        cmRTitle = text {
+          contents: "Deserturi premium, personalizate până la cel mai mic detaliu.",
+          font-size: typo.size.mobileTitle,
+          line-height: typo.leading.title,
+          letter-spacing: typo.tracking.title,
+          fill: colors.neutral.paper,
+          width: 100%
+        }
+
+        cmRSub = text {
+          contents: "Laborator de cofetărie modern în Chișinău, condus de Irina Popovici.",
+          font-size: typo.size.body,
+          line-height: typo.leading.body,
+          fill: colors.neutral.paper,
+          width: 100%
+        }
+
+        cmRCta = frame : button.light {}
+      }
+    }
+  }
+}
