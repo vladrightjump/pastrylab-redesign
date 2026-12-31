@@ -33,9 +33,16 @@ header nav{display:flex;gap:26px}header a{text-decoration:none}
 .inside img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(calc(1.14 - .14*var(--p,0)))}
 .note{position:absolute;inset:auto var(--gut) clamp(24px,5vh,56px);display:grid;grid-template-columns:1.5fr 1fr auto;gap:40px;align-items:end;opacity:calc(var(--p,0)*3 - 1.7)}
 .note h2{font-size:clamp(32px,3.7vw,54px)}.note .price{font-size:30px;white-space:nowrap}
-.half{clip-path:polygon(0 0,calc(var(--c) + var(--s) + .05%) 0,calc(var(--c) - var(--s) + .05%) 100%,0 100%);transform:translateX(calc(var(--p,0)*-74%)) rotate(calc(var(--p,0)*-3deg));transform-origin:0 100%;will-change:transform}
-.half.r{clip-path:polygon(calc(var(--c) + var(--s)) 0,100% 0,100% 100%,calc(var(--c) - var(--s)) 100%);transform:translateX(calc(var(--p,0)*46%)) rotate(calc(var(--p,0)*3deg));transform-origin:100% 100%}
-.half.gone{visibility:hidden}.shut .half{clip-path:none}.shut .half.r{visibility:hidden}
+.half{clip-path:polygon(0 0,calc(var(--c) + var(--s) + .05%) 0,calc(var(--c) - var(--s) + .05%) 100%,0 100%)}
+.half.r{clip-path:polygon(calc(var(--c) + var(--s)) 0,100% 0,100% 100%,calc(var(--c) - var(--s)) 100%)}
+.parte{position:absolute;inset:0;will-change:transform}
+.parte.st{transform:translateX(calc(var(--p,0)*-82%)) rotate(calc(var(--p,0)*-4deg));transform-origin:0 100%}.parte.dr{transform:translateX(calc(var(--p,0)*56%)) rotate(calc(var(--p,0)*4deg));transform-origin:100% 100%}
+/* the cut face: seen from the front it is as wide as the angle allows, so it widens while the halves part */
+.miez{position:absolute;top:-2%;bottom:-2%;left:var(--c);width:clamp(54px,9.5vw,170px);transform-origin:0 50%;transform:skewX(var(--sk,0rad)) scaleX(min(1,var(--p,0)*3.2));background:linear-gradient(90deg,#fff3 0,#fff0 5%,#2a060a1f 45%,#2a060a9e),url(img/miez-red.jpg) 0/100% auto;box-shadow:26px 0 60px 10px #1c0407a6,8px 0 16px #1c040780}
+.dr .miez{left:auto;right:calc(100% - var(--c));transform-origin:100% 50%;background:linear-gradient(270deg,#fff3 0,#fff0 5%,#2a060a1f 45%,#2a060a9e),url(img/miez-red-d.jpg) 0/100% auto;transform:skewX(var(--sk,0rad)) scaleX(min(1,var(--p,0)*3.2))}
+.shut .miez{visibility:hidden}
+.firimituri{position:absolute;inset:0;pointer-events:none}.firimituri i{position:absolute;left:0;top:0;opacity:0;background:radial-gradient(circle at 32% 28%,color-mix(in oklab,var(--k),#fff 38%),var(--k) 45%,color-mix(in oklab,var(--k),#200306 45%));box-shadow:0 6px 8px #1c040740;will-change:transform}
+.gone{visibility:hidden}.shut .half{clip-path:none}.shut .half.r{visibility:hidden}
 .hero{display:grid;grid-template-columns:46% 54%;grid-template-rows:minmax(0,1fr);background:var(--wine);color:#fff}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:40% 42%}
 .half::after{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(#401317e6,#4013178c 50%,transparent);opacity:calc(1 - var(--p,0)*3)}
@@ -132,5 +139,5 @@ footer img{width:220px}address{font-style:normal}address,footer nav{line-height:
  .irina{padding:0}.irina div{padding:0 var(--gut) 72px}.form{padding-bottom:40px}.ticket{padding-top:56px}.acts .btn{flex:1 1 100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}
- .cut{height:auto}.stage{position:static;height:auto;overflow:visible}.inside,.half{position:relative;height:100svh;min-height:560px}.inside{overflow:hidden}.half{clip-path:none;transform:none}.half.r{display:none}.stage{display:flex;flex-direction:column}.half{order:-1}.note{opacity:1}.inside img{transform:none}}
+ .cut{height:auto}.stage{position:static;height:auto;overflow:visible}.inside,.half{position:relative;height:100svh;min-height:560px}.inside{overflow:hidden}.half{clip-path:none;transform:none}.half.r,.miez,.firimituri{display:none}.parte{display:contents}.stage{display:flex;flex-direction:column}.half{order:-1}.note{opacity:1}.inside img{transform:none}}
 p a[href^="tel:"]{padding:10px 0}

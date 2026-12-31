@@ -53,7 +53,7 @@ Type: Unbounded for titles, Onest for text.
 - `base.css`: buttons, form, header and footer (shared).
 - `miscare.js`: springs, scroll progress, rails and throwing (shared).
 - `comanda.js`: prices, flavours and the order form (shared).
-- `img/`: `c-*` are cakes cut out of their background, `p-*` the candy bar, `strat-*` the cross-sections.
+- `img/`: `c-*` are cakes cut out of their background, `b-*` the same cakes out of focus, `r-*` their reflections in the floor, `p-*` the candy bar, `strat-*` the cross-sections.
 - `fonts/`: Unbounded, Onest and their licence.
 
 `base.css`, `miscare.js` and `comanda.js` are identical in designs 2, 3 and 4. If you change one, copy it to the other two folders.
@@ -61,6 +61,8 @@ Type: Unbounded for titles, Onest for text.
 ## How the runway works
 
 `.podium` is a tall section with a stage that stays in place. The height is `--n` × 115vh, where `--n` is the number of stops. The scroll position chooses the stop, and `app.js` sets the size, position and sway of each cake from it. Movement goes through a spring, so it stays smooth with a mouse wheel.
+
+The blur of far and passing cakes and the floor reflection are ready-made images, so the browser only fades and moves them. `--c` on each `.tort` is the height of the middle of the cake board, from 0 (top of the photo) to 1 (bottom). The reflection and shadow are placed from it.
 
 ## Prices
 
@@ -80,7 +82,7 @@ Change them in `comanda.js` (`TYPES` and `BENTO`). Prices written in the text ar
 
 ## Common changes
 
-- **Add a cake to the runway:** in `index.html` copy one `.look` and one `.tort`, set the colours and `data-look`, and raise `--n` by one. The photo must be cut out, with a transparent background.
+- **Add a cake to the runway:** in `index.html` copy one `.look` and one `.tort`, set the colours, `data-look` and `--c`, and raise `--n` by one. The photo must be cut out, with a transparent background. Add a blurred copy as `b-<name>.webp` (8% empty margin on each side) and an upside-down, blurred and faded copy as `r-<name>.webp`.
 - **Flavour:** edit `FL` in `comanda.js`, add the option in `index.html`, and add `img/strat-<key>.jpg`.
 - **Candy:** add an image to `#cutie` in `index.html`. `data-r` is how round it is for collisions; the default is 0.8.
 

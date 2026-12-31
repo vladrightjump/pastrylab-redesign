@@ -10,22 +10,35 @@ const FORMS=[['Stea','410 g',500,'M26 3l7 15 16 2-12 11 3 17-14-8-14 8 3-17L3 20
 const PICS=[['flori','Flori și fluturi'],['inima','Inimă cu fisură aurie'],['funda','Tort înalt cu fundă roz'],['violete','Flori de cireș pe liliac'],['fructe','Pliuri și fructe proaspete'],['iepuras','Iepuraș pe norișori'],['amore','Amore, decor vintage'],['ursulet','Ursuleț pe nori'],['nunta','Tort de nuntă cu flori'],['galben','Galben catifelat'],['gerbera','Gerbera în ghiveci'],['aniversare','Aniversare în alb']];
 
 /* the cut: the first screen exists twice, each copy clipped to one side of the knife */
-const half=$('half'), other=half.cloneNode(true), cut=document.querySelector('.cut'), top_=$('top');
+const half=$('half'), other=half.cloneNode(true), stage=half.parentElement, cut=document.querySelector('.cut'), top_=$('top');
 other.removeAttribute('id'); other.classList.add('r'); other.setAttribute('aria-hidden','true');
 other.querySelectorAll('a').forEach(a=>a.tabIndex=-1); half.after(other);
-let queued=0, ly=scrollY;
-const paint=()=>{ queued=0;
+/* each side carries its own cut face: a strip of the real red velvet section, as deep as the cake, plus the shadow it throws */
+const side=(h,c)=>{ const w=document.createElement('div'), f=document.createElement('i'); w.className='parte '+c; f.className='miez'; h.before(w); w.append(f,h); return w };
+const L=side(half,'st'), R=side(other,'dr');
+/* crumbs fall out of the cut while it opens */
+const bits=document.createElement('div'); bits.className='firimituri'; bits.setAttribute('aria-hidden','true'); stage.append(bits);
+const rnd=i=>{ const x=Math.sin(i*127.1+11.7)*43758.5453; return x-Math.floor(x) };
+const crumbs=Array.from({length:26},(_,i)=>{ const e=document.createElement('i'), s=4+rnd(i)**2*13; e.style.cssText=`width:${s}px;height:${s*(.65+rnd(i+40)*.3)}px;border-radius:${30+rnd(i+3)*40}% ${30+rnd(i+5)*45}% ${35+rnd(i+7)*35}% ${30+rnd(i+9)*45}%;--k:${['#a51a22','#7e1119','#c2323a','#f1e3cb','#d9a566'][Math.floor(rnd(i+60)*5)]}`; bits.append(e); return{ e, y:rnd(i+20), at:.03+rnd(i+80)*.3, vx:(rnd(i+100)-.5), rot:rnd(i+120)*900-450 } });
+const face=()=>{ const s=getComputedStyle(stage), W=stage.clientWidth, H=stage.clientHeight, k=parseFloat(s.getPropertyValue('--s'))/100; stage.style.setProperty('--sk',-Math.atan(2*k*W/H)+'rad') }; face();
+let queued=0, ly=scrollY, pos=null, vel=0, last=0;
+const paint=now=>{ queued=0;
   const run=cut.offsetHeight-innerHeight, y=scrollY, t=Math.min(1,Math.max(0,y/(run*.8)));
-  const p=still.matches?0:t*t*(3-2*t);
+  /* the knife follows the scroll on a spring, so wheel steps turn into one movement */
+  const to=still.matches?0:t*t*(3-2*t); let p=to;
+  if(pos!==null&&!still.matches){ const dt=Math.min(.04,last&&now?(now-last)/1000:.016), n=Math.ceil(dt/.006); for(let i=0;i<n;i++){ vel+=(-150*(pos-to)-24.5*vel)*dt/n; pos+=vel*dt/n }
+    if(Math.abs(pos-to)<.0004&&Math.abs(vel)<.004){ pos=to; vel=0; last=0 }else{ last=now||0; ask() } p=Math.min(1,Math.max(0,pos)) }else pos=to;
   cut.style.setProperty('--p',p.toFixed(4));
-  half.classList.toggle('gone',p>=1); other.classList.toggle('gone',p>=1);
+  L.classList.toggle('gone',p>=1); R.classList.toggle('gone',p>=1);
+  const W=stage.clientWidth, H=stage.clientHeight, cs=innerWidth<=820?[.5,.07]:[.66,.04];
+  for(const c of crumbs){ const q=(p-c.at)/.42, on=q>0&&q<1; c.e.style.opacity=on?Math.min(1,q*9,(1-q)*5):0; if(on){ const y0=c.y*.8, x=(cs[0]+cs[1]*(1-2*y0))*W+c.vx*W*.2*q; c.e.style.transform=`translate3d(${x}px,${H*(y0+q*q*1.1)}px,0) rotate(${c.rot*q}deg)` } }
   cut.classList.toggle('shut',p===0);
   /* header: white on the cake, solid from the first cut, away while you read down */
   const s=still.matches?y>innerHeight-60:p>.06; top_.classList.toggle('on',s); top_.classList.toggle('solid',s);
   if(Math.abs(y-ly)>6||y<120){ top_.classList.toggle('away',y>120&&y>ly); ly=y }
 };
-const ask=()=>{ if(!queued) queued=requestAnimationFrame(paint) };
-addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); paint();
+function ask(){ if(!queued) queued=requestAnimationFrame(paint) }
+addEventListener('scroll',ask,{passive:true}); addEventListener('resize',()=>{ face(); ask() }); paint();
 
 /* menu */
 const menu=open=>{ top_.classList.toggle('open',open); $('menu').setAttribute('aria-expanded',open); $('menu').textContent=open?'Închide':'Meniu'; document.body.style.overflow=open?'hidden':'' };

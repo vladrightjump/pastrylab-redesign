@@ -11,6 +11,8 @@ const put=n=>{Object.assign(st,n);cake?.set({...st,decor:[...st.decor]});say()};
 q('[name=fl]').forEach(i=>i.onchange=()=>{put({flavour:i.value});open=true;aim()});q('[name=cr]').forEach(i=>i.onchange=()=>put({cream:i.value}));q('[name=de]').forEach(i=>i.onchange=()=>put({decor:q('[name=de]:checked').map(x=>x.value)}));$('kg').oninput=()=>{put({kg:+$('kg').value});aim()};$('day').min=today();$('day').oninput=say;let ct;$('copy').onclick=async()=>{await copy($('msg'),$('stat'));if(!$('stat').textContent.startsWith('Mesaj'))return;$('copy').textContent='Copiat';clearTimeout(ct);ct=setTimeout(()=>$('copy').textContent='Copiază mesajul',2200)};
 $('taie').onclick=()=>{open=!open;$('taie').textContent=open?'Pune felia la loc':'Taie din nou';$('taie').setAttribute('aria-pressed',open);aim()};
 const hot=window.claude?.hot;const back=s=>{if(!s?.flavour)return;pr('fl',s.flavour).checked=pr('cr',s.cream).checked=true;q('[name=de]').forEach(i=>i.checked=s.decor.includes(i.value));$('kg').value=s.kg;$('day').value=s.day||'';put({flavour:s.flavour,cream:s.cream,decor:s.decor,kg:+s.kg})};hot?.snapshot?.(()=>({...st,day:$('day').value}));hot?.ready?.(back);
+/* the room colour follows the scroll on a spring */
+let f=0,first_=true,was='';const tone=spring(0,70,17),paint=()=>{const x=clamp(tone.x,0,4),i=Math.min(3,Math.floor(x)),c='rgb('+BG[i].map((v,j)=>Math.round(lerp(v,BG[i+1][j],x-i)))+')';if(c!==was)document.documentElement.style.setProperty('--now',was=c)};if(!still.matches)loop(sec,dt=>{if(Math.abs(tone.x-tone.to)>.0004||Math.abs(tone.v)>.001){tone.step(dt);paint()}});
 /* camera stops, one per step */
 let step=-1;const V=()=>{const k=st.kg<4?Math.cbrt(st.kg/2):1.42*Math.cbrt(st.kg/5),x=phone?0:.2,z=phone?1.5:1;return[
  {dist:(phone?13.4:7.9)*k,h:2.35*k,look:.55*k,yaw:-.5,cut:open?1:0,x:phone?.04:.225,y:phone?-.03:-.01},
@@ -18,12 +20,14 @@ let step=-1;const V=()=>{const k=st.kg<4?Math.cbrt(st.kg/2):1.42*Math.cbrt(st.kg
  {dist:11.4*z,h:2.2,look:.85,yaw:-1.5,cut:0,x,y:phone?.15:0},
  {dist:7.6*k*z,h:4.4*k,look:.6*k,yaw:.5,cut:0,x:phone?0:.21,y:phone?.17:0},
  {dist:(phone?15:8.2)*k,h:2.6*k,look:.6*k,yaw:5.8,cut:.95,x:phone?.03:.23,y:phone?.26:0}]};
-const aim=()=>{if(cake&&step>=0)cake.view(V()[step])};
+/* the camera leans a little towards the pointer */
+let px_=0,py_=0;const aim=()=>{if(cake&&step>=0){const v=V()[step];v.yaw+=px_*.16;v.h-=py_*.5;v.look+=py_*.05;cake.view(v)}};
+if(!still.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches)scena.parentElement.addEventListener('pointermove',e=>{px_=e.clientX/innerWidth-.5;py_=e.clientY/innerHeight-.5;aim()},{passive:true});
 const where=()=>{const m=innerHeight*.55;let s=0;pas.forEach((p,i)=>{if(p.getBoundingClientRect().top<m)s=i});if(s!==step){step=s;aim();if(cake)cake.home();$('bon').classList.toggle('on',s>0&&s<4)}
  /* phone: controls fade before they would slide over the cake */
  pas.forEach((p,i)=>{if(i===4)return;const o=phone?1-smooth(.06,.24,-p.getBoundingClientRect().top/innerHeight):1,s=p.firstElementChild.style;s.opacity=o;s.visibility=o<.02?'hidden':''});
  /* the room changes colour between steps */
- let f=0;for(let i=1;i<5;i++)f+=smooth(1,.25,1-pas[i].getBoundingClientRect().top/innerHeight<0?1:pas[i].getBoundingClientRect().top/innerHeight);const i=Math.min(3,Math.floor(f)),k=f-i,c=BG[i].map((v,j)=>Math.round(lerp(v,BG[i+1][j],k)));document.documentElement.style.setProperty('--now',`rgb(${c})`)};
+ f=0;for(let i=1;i<5;i++)f+=smooth(1,.25,1-pas[i].getBoundingClientRect().top/innerHeight<0?1:pas[i].getBoundingClientRect().top/innerHeight);if(first_||still.matches){first_=false;tone.x=tone.to=f;paint()}else tone.to=f};
 addEventListener('scroll',where,{passive:true});
 /* 3D arrives after the page, over its own poster */
 const start=()=>{try{cake=Tort3D(cv,{still:still.matches})}catch(e){sec.classList.add('fara3d');return}

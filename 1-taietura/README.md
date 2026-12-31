@@ -48,14 +48,14 @@ Type: Jost for everything. The tokens are at the top of `style.css`.
 - `index.html`: all the text.
 - `style.css`: layout, colours and motion. Breakpoints at 1080 and 820 px.
 - `app.js`: the cut, header, flavours, bento, gallery and order form.
-- `img/`: `strat-*` are the cross-sections, `g-*` the gallery.
+- `img/`: `miez-red*` are the layers on the two cut faces, `strat-*` are the cross-sections, `g-*` the gallery.
 - `fonts/`: Jost and its licence.
 
 This design does not use the shared files of designs 2 to 4.
 
 ## How the cut works
 
-`app.js` makes a second copy of the opening screen and hides it from screen readers. Each copy is clipped to one side of the line. The scroll position is written to `--p`, from 0 (closed) to 1 (open), and the CSS moves the halves from it. The length of the scene is the height of `.cut` in `style.css`: 230vh on desktop, 200vh on phones.
+`app.js` makes a second copy of the opening screen and hides it from screen readers. Each copy is clipped to one side of the line. The scroll position is written to `--p`, from 0 (closed) to 1 (open), and the CSS moves the halves from it. The value goes through a spring, so mouse wheel steps become one movement. Each half carries a strip (`.miez`) with a real photo of the layers and a shadow, which widens as the halves part. The crumbs are placed from the same value. The length of the scene is the height of `.cut` in `style.css`: 230vh on desktop, 200vh on phones.
 
 ## Prices
 

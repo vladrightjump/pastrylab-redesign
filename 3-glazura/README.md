@@ -47,6 +47,7 @@ Type: Tenor Sans for titles, Onest for text.
 - `index.html`: all the text.
 - `style.css`: this design only, with the page colours for each glaze under `[data-g]`. Breakpoint at 820 px.
 - `glazura.js`: the liquid glaze on the cake.
+- `licoare.js`: the thick, shiny edge of the glaze everywhere else: the flood, the drips between sections and the change of entremet.
 - `app.js`: flooding, drips between sections, flavour fan, jelly and sugar.
 - `base.css`: buttons, form, header and footer (shared).
 - `miscare.js`: springs, scroll progress and rails (shared).
@@ -60,7 +61,9 @@ Type: Tenor Sans for titles, Onest for text.
 
 The cake is a normal photo. `glazura.js` keeps 150 columns of glaze around it, each running down at its own speed. It draws them on a hidden canvas, and a small WebGL2 shader adds the light, thickness and shadow. The positions are measured on this photo, so **a different cake photo needs a new `mask.webp` and new numbers in the `at` function**.
 
-If the browser has no WebGL2, the cake shows without glaze and the rest of the page still works.
+The rest of the page uses `licoare.js`. One hidden WebGL2 canvas draws every drip as a rounded shape with light, a darker rim and a soft shadow, and copies it to the place where it is needed. The flat part keeps the exact glaze colour, so it meets the next section without a line.
+
+If the browser has no WebGL2, the cake shows without glaze, the drips are flat shapes, and the rest of the page still works.
 
 ## Prices
 

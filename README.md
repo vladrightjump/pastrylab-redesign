@@ -2,10 +2,12 @@
 
 Four home page designs for [pastrylab.md](https://pastrylab.md/), the cake studio of Irina Popovici in Chișinău. Plain HTML, CSS and JavaScript. Page copy is in Romanian.
 
+**See them live: https://vladrightjump.github.io/pastrylab-redesign/**
+
 | | Design | What moves |
 |---|---|---|
-| ![](preview/1-taietura.jpg) | [1. Tăietura](1-taietura/) (the cut) | The first screen is sliced like a cake and parts on scroll. |
-| ![](preview/2-defileu.jpg) | [2. Defileu](2-defileu/) (the runway) | Real cakes walk towards you on scroll and each one opens a new colour. The candy bar can be picked up and thrown. |
+| ![](preview/1-taietura.jpg) | [1. Tăietura](1-taietura/) (the cut) | The first screen is sliced like a cake. The halves part on scroll and show the real layers, and crumbs fall out of the cut. |
+| ![](preview/2-defileu.jpg) | [2. Defileu](2-defileu/) (the runway) | Real cakes walk towards you on a glossy, spotlit runway, and each one opens a new colour. The candy bar can be picked up and thrown. |
 | ![](preview/3-glazura.jpg) | [3. Glazura](3-glazura/) (the glaze) | Hold to pour liquid glaze over a real cake. The glaze you choose repaints the page. |
 | ![](preview/4-felia.jpg) | [4. Felia](4-felia/) (the slice) | A 3D cake to spin, cut, fill and decorate, with a live price. |
 
@@ -17,7 +19,7 @@ Each design has its own README with sections, colours, prices and how to change 
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. For a public link, turn on GitHub Pages for the `main` branch, root folder.
+Then open http://localhost:8000. The live site runs on GitHub Pages from the `main` branch, root folder, so every push to `main` updates it.
 
 ## What is where
 

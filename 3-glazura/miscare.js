@@ -16,10 +16,10 @@ const enter=el=>{const r=el.getBoundingClientRect();return(innerHeight-r.top)/(i
 /* rail buttons */
 const rail=(r,p,n)=>{const go=d=>r.scrollBy({left:d*r.clientWidth*.7,behavior:still.matches?'auto':'smooth'}),upd=()=>{p.disabled=r.scrollLeft<4;n.disabled=r.scrollLeft>r.scrollWidth-r.clientWidth-4};p.onclick=()=>go(-1);n.onclick=()=>go(1);r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()};
 /* objects you can pick up and throw inside a box */
-const toss=(box,els)=>{const B=els.map(el=>({el,x:0,y:0,vx:0,vy:0,a:0,w:0,r:0,held:false}));let W=0,H=0,awake=false;
+const toss=(box,els)=>{const B=els.map(el=>({el,s:box.insertBefore(Object.assign(document.createElement('i'),{className:'sol'}),box.firstChild),x:0,y:0,vx:0,vy:0,a:0,w:0,r:0,held:false}));let W=0,H=0,awake=false;
  const size=()=>{W=box.clientWidth;H=box.clientHeight;for(const b of B)b.r=b.el.offsetWidth*.5*(+b.el.dataset.r||.8)};
  const put=()=>{size();B.forEach((b,i)=>{b.x=W*(.08+.84*((i*.618)%1));b.y=still.matches?H-b.r:-b.r-i*H*.16;b.vx=(i%2?1:-1)*60;b.w=(i%2?1:-1)*1.4})};
- const show=()=>{for(const b of B)b.el.style.transform=`translate(${b.x-b.el.offsetWidth/2}px,${b.y-b.el.offsetHeight/2}px) rotate(${b.a}rad)`};
+ const show=()=>{for(const b of B){b.el.style.transform=`translate(${b.x-b.el.offsetWidth/2}px,${b.y-b.el.offsetHeight/2}px) rotate(${b.a}rad)`;const k=clamp(1-(H-b.r-b.y)/(H*.6));b.s.style.transform=`translate(${b.x-b.r}px,${H-b.r*.17}px) scale(${b.r/50*(1.5-k*.5)})`;b.s.style.opacity=k*k}};
  const step=dt=>{if(still.matches)return;const n=3,h=dt/n;for(let s=0;s<n;s++){for(const b of B){if(b.held)continue;b.vy+=2300*h;b.x+=b.vx*h;b.y+=b.vy*h;b.a+=b.w*h;
    if(b.y>H-b.r){b.y=H-b.r;if(b.vy>0)b.vy*=-.32;if(Math.abs(b.vy)<40)b.vy=0;b.vx*=.97;b.w+=(b.vx/b.r-b.w)*.12}
    if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.5}if(b.x>W-b.r){b.x=W-b.r;b.vx=-Math.abs(b.vx)*.5}}

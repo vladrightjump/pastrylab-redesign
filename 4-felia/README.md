@@ -2,7 +2,7 @@
 
 ![Opening screen](../preview/4-felia.jpg)
 
-A 3D cake that you spin, cut and make your own. You choose the filling, size, cream and decorations, and the cake and its price change with every choice. The cut faces use the studio's real cross-section photos.
+A 3D cake that you spin, cut and make your own. You choose the filling, size, cream and decorations, and the cake and its price change with every choice. The cut faces use the studio's real cross-section photos. The cream, piping and cherries are modelled in code, with soft studio light. The camera leans a little towards the pointer.
 
 ## Run it
 
@@ -69,7 +69,7 @@ npx esbuild 4-felia/src/index.js --bundle --minify --format=iife \
   --outfile=4-felia/lib/tort3d.js --legal-comments=linked
 ```
 
-If the opening view changes, take new pictures for `tort-poster.webp` and `tort-poster-m.webp` too, or the cake will jump when the 3D appears.
+If the opening view changes, take new pictures of the uncut cake for `tort-poster.webp` and `tort-poster-m.webp` too, or the cake will jump when the 3D appears.
 
 ## Prices
 
